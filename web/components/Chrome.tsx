@@ -50,7 +50,7 @@ export function FullMenu() {
         </nav>
         <div className="rh-menu-aside">
           <div>
-            <div className="tech" style={{ marginBottom: 12 }}>// secteurs actifs</div>
+            <div className="tech" style={{ marginBottom: 12 }}>{'// secteurs actifs'}</div>
             <div className="rh-menu-sectors">
               {activeCategories.map((c) => (
                 <a key={c.id} className="rh-menu-sector" href={`/shop/${c.id}`} data-accent={c.accent}>
@@ -220,7 +220,7 @@ export function Overlays() {
           <div className="rh-submit-head">
             <div>
               <h3 id="rh-submit-title">Partager une découverte</h3>
-              <span className="tech">// signal communautaire</span>
+              <span className="tech">{'// signal communautaire'}</span>
             </div>
             <button className="rh-icon-btn" data-submit-close type="button" aria-label="Fermer"><IconClose /></button>
           </div>

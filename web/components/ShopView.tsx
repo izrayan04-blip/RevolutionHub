@@ -38,7 +38,7 @@ export default function ShopView({ active }: { active?: CategoryId }) {
       <section className="rh-section" style={{ paddingTop: 0 }}>
         <div className="rh-container">
           {list.length === 0 ? (
-            <p className="tech" style={{ padding: '48px 0' }}>// aucun dossier dans ce secteur pour le moment.</p>
+            <p className="tech" style={{ padding: '48px 0' }}>{'// aucun dossier dans ce secteur pour le moment.'}</p>
           ) : (
             <div className="rh-grid">
               {list.map((p) => <ProductCard key={p.slug} product={p} />)}

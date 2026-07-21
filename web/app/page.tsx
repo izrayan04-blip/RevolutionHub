@@ -35,7 +35,7 @@ export default function HomePage() {
             </div>
             <div className="rh-suggests" role="listbox" aria-label="Suggestions" />
             <div className="rh-quick-chips">
-              <span className="tech">// accès rapide</span>
+              <span className="tech">{'// accès rapide'}</span>
               {['Netflix', 'Spotify', 'PlayStation', 'Sport', 'Musique'].map((c) => (
                 <button key={c} className="rh-chip" data-chip={c} type="button">{c}</button>
               ))}
