@@ -1,0 +1,30 @@
+# Inventaire du pack
+
+- `.claude/rules/data-and-server.md`
+- `.claude/rules/frontend.md`
+- `.claude/skills/rh-build-page/SKILL.md`
+- `.claude/skills/rh-commerce/SKILL.md`
+- `.claude/skills/rh-design-system/SKILL.md`
+- `.claude/skills/rh-review/SKILL.md`
+- `CLAUDE.local.example.md`
+- `CLAUDE.md`
+- `README_INSTALL.md`
+- `brand/README.md`
+- `brand/reference/revolutionhub-charte-logo-concept.png`
+- `data/discoveries.example.csv`
+- `data/products.example.csv`
+- `docs/00_PROJECT_SOURCE.md`
+- `docs/01_BRAND_AND_DESIGN.md`
+- `docs/02_IA_AND_UX.md`
+- `docs/03_COMMERCE_AND_CONTENT.md`
+- `docs/04_TECH_ARCHITECTURE.md`
+- `docs/05_COMPLIANCE_AND_TRUST.md`
+- `docs/06_ROADMAP.md`
+- `docs/PROJECT_STATE.md`
+- `prompts/00_BOOTSTRAP.md`
+- `prompts/01_HOME_PAGE.md`
+- `prompts/02_SHOP.md`
+- `prompts/03_DISCOVERY_HUB.md`
+- `prompts/04_PRODUCT_PAGE.md`
+- `prompts/05_UI_REVIEW.md`
+- `prompts/06_IMPORT_CATALOG.md`

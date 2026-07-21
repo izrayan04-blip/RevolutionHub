@@ -1,0 +1,2 @@
+slug,name,brand,category,short_description,access_type,duration,fulfillment_mode,delivery_eta,price,currency,stock_status,platforms,regions,requirements,limitations,warranty,support_policy,distribution_evidence_status,terms_review_status,last_verified_at,status
+example-product,Produit exemple,Marque exemple,Création,Remplacer par une description réelle,activation sur le compte du client,12 mois,manuelle,24 h,0.00,EUR,draft,Web,À confirmer,À confirmer,À confirmer,À confirmer,À confirmer,missing,pending,,draft

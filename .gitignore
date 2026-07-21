@@ -1,0 +1,29 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Env
+.env*
+!.env.example
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Fichiers temporaires
+*_tmp.*
+
+# Visuels source lourds (non requis par l'app : elle utilise web/public/products/*.webp)
+/Product/

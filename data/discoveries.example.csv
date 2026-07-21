@@ -1,0 +1,3 @@
+slug,name,type,official_url,description,replaces,pricing_model,account_required,ads,platforms,advantages,limitations,moderation_status,verified_at,review_due_at,status
+example-free,Plateforme exemple,free_platform,https://example.com,Description à remplacer,,free,unknown,unknown,Web,À confirmer,À confirmer,pending,,,draft
+example-alt,Alternative exemple,alternative,https://example.com,Description à remplacer,Service remplacé,freemium,unknown,unknown,Web,À confirmer,À confirmer,pending,,,draft

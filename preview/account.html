@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevolutionHub — Field Station (preview)</title>
+<meta name="theme-color" content="#04070E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--font-exo:'Exo 2';--font-inter:'Inter';--font-jetbrains:'JetBrains Mono';}
+/* ============================================================
+   RevolutionHub — Identité "Field Station" (charte + Kesey/gobold)
+   Source unique de style (Next app + preview statique).
+   Réf : docs/01_BRAND_AND_DESIGN.md · brand/reference (charte logo)
+   ============================================================ */
+
+:root {
+  /* Palette charte */
+  --ink: #0B0F17;
+  --deep-slate: #111827;
+  --panel: #131C2C;
+  --panel-2: #182238;
+  --void: #04070E;
+  --field: #060D1C;        /* nuit field-station (bleu profond) */
+  --cyan: #00E0FF;
+  --blue: #3882F6;
+  --violet: #8B5CF6;
+  --magenta: #FF00D4;
+  --indigo: #6366F1;
+  --mist: #E6EDF3;
+  --white: #FFFFFF;
+  --cool-gray: #A7B0C3;
+  --verified: #34D399;
+  --warning: #F59E0B;
+  --error: #FB7185;
+
+  /* Sémantique */
+  --bg: var(--void);
+  --surface: var(--panel);
+  --surface-2: var(--panel-2);
+  --text: var(--mist);
+  --text-dim: var(--cool-gray);
+  --line: rgba(231, 240, 248, 0.10);
+  --line-strong: rgba(231, 240, 248, 0.18);
+  --accent: var(--cyan);
+  --accent-2: var(--blue);
+
+  --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-pill: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
+
+  --font-title: var(--font-exo, "Exo 2"), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-inter, "Inter"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains, "JetBrains Mono"), "SFMono-Regular", ui-monospace, monospace;
+
+  --t-fast: 150ms; --t-mid: 240ms; --t-slow: 340ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1320px;
+  --header-h: 64px;
+}
+
+[data-accent="cyan"]    { --accent: var(--cyan);    --accent-2: #26f0ff; }
+[data-accent="blue"]    { --accent: var(--blue);    --accent-2: #6aa8ff; }
+[data-accent="violet"]  { --accent: var(--violet);  --accent-2: #a78bfa; }
+[data-accent="magenta"] { --accent: var(--magenta); --accent-2: #ff5ce0; }
+[data-accent="indigo"]  { --accent: #818CF8;         --accent-2: #A5B4FC; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 700; line-height: 1.04; margin: 0; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+.mono { font-family: var(--font-mono); }
+.rh-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--s-6); }
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 300; transform: translateY(-160%); transition: transform var(--t-fast); background: var(--cyan); color: #001016; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
+
+/* ---- microcopie technique ---- */
+.tech { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+.tech-accent { color: var(--accent); }
+
+/* ---- équerres HUD ---- */
+.hud { position: relative; }
+.hud::before, .hud::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent); opacity: 0.8;
+}
+.hud::before { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.hud::after { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+.hud-4 > .c { position: absolute; width: 12px; height: 12px; pointer-events: none; border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+.hud-4 > .c1 { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.hud-4 > .c2 { top: 8px; right: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.hud-4 > .c3 { bottom: 8px; left: 8px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.hud-4 > .c4 { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+/* ============================================================
+   Fond field-station
+   ============================================================ */
+.rh-backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(1100px 720px at var(--px, 28%) var(--py, 8%), rgba(0, 224, 255, 0.12), transparent 60%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(139, 92, 246, 0.12), transparent 55%),
+    radial-gradient(1200px 900px at 50% 118%, rgba(56, 130, 246, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 8% 90%, rgba(255, 0, 212, 0.06), transparent 60%),
+    var(--void);
+  transition: background-position var(--t-slow) linear;
+}
+.rh-grid-layer {
+  position: absolute; inset: -2px;
+  background-image:
+    linear-gradient(rgba(120, 200, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 200, 255, 0.05) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at 50% 28%, #000 0%, transparent 82%);
+  transform: translate3d(var(--gx, 0px), calc(var(--gy, 0px) + var(--sy, 0px)), 0);
+  transition: transform 520ms var(--ease);
+}
+.rh-scanlines { position: absolute; inset: 0; opacity: 0.5; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
+.rh-scanbeam { position: absolute; left: 0; right: 0; height: 34%; top: -34%; background: linear-gradient(to bottom, transparent, rgba(0, 224, 255, 0.06), transparent); animation: rh-sweep 8s linear infinite; }
+@keyframes rh-sweep { 0% { top: -34%; } 100% { top: 100%; } }
+.rh-vignette { position: absolute; inset: 0; background: radial-gradient(120% 120% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+canvas.rh-gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; }
+canvas.rh-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; }
+.rh-page { position: relative; z-index: 1; }
+
+/* ---------- Scroll-reveal (activé uniquement si JS présent) ---------- */
+body.rh-js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.62s var(--ease), transform 0.62s var(--ease); will-change: opacity, transform; }
+body.rh-js [data-reveal="clip"] { transform: translateY(30px); clip-path: inset(0 0 12% 0); }
+body.rh-js [data-reveal].in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- Décryptage de titre ---------- */
+.rh-decrypt-c { color: var(--accent, var(--cyan)); }
+
+/* ---------- Transition wipe entre pages ---------- */
+.rh-transition {
+  position: fixed; inset: 0; z-index: 500; pointer-events: none; display: grid; place-items: center;
+  background: linear-gradient(180deg, #050a16, #04070e);
+  clip-path: inset(0 0 100% 0); /* caché (replié vers le haut) */
+  transition: clip-path 420ms var(--ease);
+}
+.rh-transition .rh-transition-in { clip-path: inset(0 0 0 0); }
+.rh-transition.cover { clip-path: inset(0 0 0 0); }         /* recouvre (sortie) */
+.rh-transition.reveal { clip-path: inset(100% 0 0 0); }     /* dévoile (arrivée) */
+.rh-transition-bar { width: min(340px, 70vw); height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.rh-transition-bar i { display: block; height: 100%; width: 30%; background: linear-gradient(90deg, var(--cyan), var(--violet)); box-shadow: 0 0 16px rgba(0,224,255,0.6); animation: rh-tbar 0.6s linear infinite; }
+@keyframes rh-tbar { 0% { transform: translateX(-120%); } 100% { transform: translateX(420%); } }
+.rh-transition-label { position: absolute; bottom: 22%; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--cool-gray); text-transform: uppercase; }
+.rh-transition-label b { color: var(--cyan); }
+
+/* ---------- Menu plein écran immersif ---------- */
+.rh-menu-btn { display: inline-grid; }
+.rh-menu {
+  position: fixed; inset: 0; z-index: 210; display: grid; grid-template-rows: auto 1fr auto;
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(139,92,246,0.16), transparent 60%), rgba(4,7,14,0.96);
+  backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity 360ms var(--ease), visibility 360ms;
+}
+.rh-menu.open { opacity: 1; visibility: visible; }
+.rh-menu-head { display: flex; align-items: center; justify-content: space-between; padding: 20px var(--s-8); border-bottom: 1px solid var(--line); }
+.rh-menu-body { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-12); align-items: center; padding: var(--s-12) var(--s-8); max-width: var(--container); margin-inline: auto; width: 100%; }
+.rh-menu-links { display: grid; gap: 6px; }
+.rh-menu-link {
+  display: flex; align-items: baseline; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line);
+  font-family: var(--font-title); font-weight: 800; font-size: clamp(28px, 4.2vw, 52px); text-transform: uppercase;
+  letter-spacing: -0.02em; color: var(--white); position: relative; transition: color var(--t-fast), padding-left var(--t-mid) var(--ease);
+  opacity: 0; transform: translateX(-14px);
+}
+.rh-menu.open .rh-menu-link { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease), color var(--t-fast), padding-left var(--t-mid); }
+.rh-menu.open .rh-menu-link:nth-child(1) { transition-delay: .06s; }
+.rh-menu.open .rh-menu-link:nth-child(2) { transition-delay: .12s; }
+.rh-menu.open .rh-menu-link:nth-child(3) { transition-delay: .18s; }
+.rh-menu.open .rh-menu-link:nth-child(4) { transition-delay: .24s; }
+.rh-menu.open .rh-menu-link:nth-child(5) { transition-delay: .30s; }
+.rh-menu.open .rh-menu-link:nth-child(6) { transition-delay: .36s; }
+.rh-menu-link .idx { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--cyan); align-self: center; min-width: 42px; }
+.rh-menu-link::after { content: "→"; margin-left: auto; opacity: 0; transform: translateX(-8px); transition: opacity var(--t-fast), transform var(--t-fast); color: var(--cyan); }
+.rh-menu-link:hover { color: var(--cyan); padding-left: 14px; }
+.rh-menu-link:hover::after { opacity: 1; transform: none; }
+.rh-menu-aside { display: grid; gap: var(--s-6); align-content: center; }
+.rh-menu-sectors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rh-menu-sector { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); font-family: var(--font-mono); font-size: 12.5px; transition: border-color var(--t-fast), color var(--t-fast); }
+.rh-menu-sector:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: #fff; }
+.rh-menu-sector .d { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.rh-menu-status { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-6); font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); background: rgba(255,255,255,0.02); }
+.rh-menu-status .row { display: flex; justify-content: space-between; padding: 5px 0; }
+.rh-menu-status .row b { color: var(--verified); font-weight: 400; }
+.rh-menu-foot { padding: 18px var(--s-8); border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--text-dim); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ============================================================
+   Marquee ticker
+   ============================================================ */
+.rh-marquee { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: rgba(6, 13, 28, 0.6); }
+.rh-marquee-track { display: inline-flex; gap: 40px; padding: 9px 0; white-space: nowrap; animation: rh-marq 64s linear infinite; }
+.rh-marquee.rev .rh-marquee-track { animation-direction: reverse; }
+.rh-marquee-track span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.22em; color: var(--text-dim); text-transform: uppercase; }
+.rh-marquee-track span b { color: var(--cyan); font-weight: 400; }
+@keyframes rh-marq { to { transform: translateX(-50%); } }
+
+/* ============================================================
+   Header
+   ============================================================ */
+.rh-header { position: sticky; top: 0; z-index: 90; height: var(--header-h); display: flex; align-items: center; backdrop-filter: blur(16px); background: linear-gradient(to bottom, rgba(4, 7, 14, 0.9), rgba(4, 7, 14, 0.55)); border-bottom: 1px solid var(--line); }
+.rh-header .rh-container { display: flex; align-items: center; gap: var(--s-4); }
+.rh-brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-title); font-weight: 800; letter-spacing: -0.02em; }
+.rh-logo { width: 36px; height: 36px; flex: none; }
+.rh-brand .rh-name { font-size: 18px; }
+.rh-brand .rh-name b { color: var(--cyan); font-weight: 800; }
+.rh-nav { display: flex; gap: 2px; margin-left: var(--s-4); }
+.rh-nav a { padding: 8px 12px; border-radius: 8px; font-size: 13.5px; color: var(--text-dim); font-weight: 500; transition: color var(--t-fast), background var(--t-fast); }
+.rh-nav a:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+.rh-header-tools { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+.rh-cmdk { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, 0.03); color: var(--text-dim); font-size: 12.5px; font-family: var(--font-mono); transition: border-color var(--t-fast), color var(--t-fast); }
+.rh-cmdk:hover { border-color: var(--cyan); color: var(--white); }
+.rh-cmdk kbd { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: rgba(255, 255, 255, 0.04); }
+.rh-icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, 0.03); color: var(--text); transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast); position: relative; }
+.rh-icon-btn:hover { border-color: var(--cyan); background: rgba(0, 224, 255, 0.08); }
+.rh-icon-btn:active { transform: scale(0.94); }
+.rh-cart-count { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--magenta); color: #fff; border-radius: var(--r-pill); box-shadow: 0 0 12px rgba(255, 0, 212, 0.6); transition: transform var(--t-fast); }
+.rh-sound-btn[data-on="true"] { border-color: var(--verified); color: var(--verified); box-shadow: 0 0 14px -2px rgba(52, 211, 153, 0.5); }
+.rh-eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.rh-eq i { width: 2px; height: 5px; background: currentColor; display: block; border-radius: 1px; }
+.rh-sound-btn[data-on="true"] .rh-eq i { animation: rh-eq 0.9s ease-in-out infinite; }
+.rh-sound-btn[data-on="true"] .rh-eq i:nth-child(2) { animation-delay: 0.15s; }
+.rh-sound-btn[data-on="true"] .rh-eq i:nth-child(3) { animation-delay: 0.3s; }
+.rh-sound-btn[data-on="true"] .rh-eq i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes rh-eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+
+/* ============================================================
+   Boutons
+   ============================================================ */
+.rh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14.5px; font-family: var(--font-title); border: 1px solid transparent; position: relative; white-space: nowrap; letter-spacing: 0.01em; transition: transform var(--t-fast), box-shadow var(--t-mid), background var(--t-fast), border-color var(--t-fast); }
+.rh-btn-primary { background: linear-gradient(120deg, var(--cyan), var(--blue)); color: #001016; box-shadow: 0 10px 34px -12px rgba(0, 224, 255, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.rh-btn-primary:hover { box-shadow: 0 16px 48px -12px rgba(0, 224, 255, 0.95); }
+.rh-btn-ghost { background: rgba(255, 255, 255, 0.03); color: var(--white); border-color: var(--line-strong); }
+.rh-btn-ghost:hover { border-color: var(--cyan); background: rgba(0, 224, 255, 0.08); }
+.rh-btn:active { transform: translateY(1px) scale(0.99); }
+.rh-magnetic { transform: translate(var(--mx, 0), var(--my, 0)); }
+
+/* ============================================================
+   Badges & statut
+   ============================================================ */
+.rh-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px; border: 1px solid var(--line-strong); font-family: var(--font-mono); }
+.rh-badge-populaire { color: var(--cyan); border-color: rgba(0, 224, 255, 0.45); background: rgba(0, 224, 255, 0.1); }
+.rh-badge-nouveau { color: var(--magenta); border-color: rgba(255, 0, 212, 0.45); background: rgba(255, 0, 212, 0.1); }
+.rh-badge-promo { color: var(--warning); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+.rh-clear { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 6px; color: var(--verified); border: 1px solid rgba(52, 211, 153, 0.4); background: rgba(4, 7, 14, 0.6); backdrop-filter: blur(4px); }
+.rh-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-dim); font-family: var(--font-mono); }
+.rh-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--verified); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: rh-pulse 2.4s infinite; }
+@keyframes rh-pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+
+/* ============================================================
+   Hero — Command Center / reticle
+   ============================================================ */
+.rh-hero { position: relative; padding: clamp(40px, 6vw, 80px) 0 var(--s-16); }
+.rh-hero-inner { display: grid; gap: var(--s-6); position: relative; }
+.rh-reticle { position: absolute; inset: -20px -8px auto -8px; height: 1px; }
+.rh-eyebrow { display: inline-flex; align-items: center; gap: 10px; align-self: start; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(6, 13, 28, 0.6); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; }
+.rh-hero h1 { font-size: clamp(38px, 7vw, 82px); max-width: 15ch; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
+.rh-hero h1 .grad { background: linear-gradient(105deg, var(--cyan), var(--violet) 55%, var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rh-hero h1 .flick { animation: rh-flick 6s steps(1) infinite; }
+@keyframes rh-flick { 0%, 97%, 100% { opacity: 1; } 98% { opacity: 0.4; } 99% { opacity: 1; } }
+.rh-hero-sub { font-size: clamp(15px, 2vw, 19px); color: var(--text-dim); max-width: 56ch; }
+.rh-hero-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.rh-hero-stats { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-top: var(--s-2); }
+.rh-stat { display: grid; gap: 3px; }
+.rh-stat .v { font-family: var(--font-mono); font-size: 22px; color: var(--white); font-weight: 500; }
+.rh-stat .l { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.12em; font-family: var(--font-mono); }
+
+/* Recherche universelle */
+.rh-search { position: relative; max-width: 760px; }
+.rh-search-shell { display: flex; align-items: center; gap: var(--s-3); padding: 6px 6px 6px 18px; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(6, 13, 28, 0.82); backdrop-filter: blur(10px); transition: border-color var(--t-mid), box-shadow var(--t-mid); }
+.rh-search-shell:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(0, 224, 255, 0.13), 0 16px 48px -18px rgba(0, 224, 255, 0.55); }
+.rh-search-shell svg { flex: none; color: var(--cyan); }
+.rh-search input { flex: 1; background: transparent; border: 0; color: var(--white); font-size: 16px; padding: 13px 0; outline: none; font-family: var(--font-body); }
+.rh-search input::placeholder { color: var(--text-dim); }
+.rh-search-scan { position: absolute; left: 18px; right: 160px; bottom: 7px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); transform: scaleX(0); transform-origin: left; opacity: 0; }
+.rh-search-shell.scanning .rh-search-scan { animation: rh-scan 0.7s var(--ease); }
+@keyframes rh-scan { 0% { transform: scaleX(0); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.rh-suggests { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 30; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 8px; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.85); display: none; }
+.rh-search.open .rh-suggests { display: block; }
+.rh-suggest { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; color: var(--text); transition: background var(--t-fast); }
+.rh-suggest:hover, .rh-suggest.active { background: rgba(0, 224, 255, 0.08); }
+.rh-suggest img { border-radius: 7px; object-fit: cover; background: #060a12; }
+.rh-suggest .tag { margin-left: auto; font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); }
+.rh-quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.rh-chip { padding: 7px 13px; border-radius: 8px; font-size: 12.5px; color: var(--text-dim); border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03); font-family: var(--font-mono); transition: color var(--t-fast), border-color var(--t-fast); }
+.rh-chip:hover { color: var(--white); border-color: var(--accent); }
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.rh-section { padding: var(--s-16) 0; }
+.rh-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-8); flex-wrap: wrap; }
+.rh-section-head h2 { font-size: clamp(26px, 3.6vw, 44px); text-transform: uppercase; letter-spacing: -0.02em; }
+.rh-section-head .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; display: inline-flex; align-items: center; gap: 8px; }
+.rh-section-head .kicker::before { content: ""; width: 20px; height: 1px; background: currentColor; }
+.rh-section-head p { color: var(--text-dim); max-width: 54ch; margin-top: 8px; font-size: 14.5px; }
+.rh-link { display: inline-flex; align-items: center; gap: 8px; color: var(--white); font-weight: 700; font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid transparent; transition: border-color var(--t-fast), gap var(--t-fast); }
+.rh-link:hover { border-color: var(--cyan); gap: 12px; }
+
+/* ============================================================
+   Dock catégories
+   ============================================================ */
+.rh-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.rh-cat { position: relative; display: block; padding: var(--s-6); border-radius: var(--r-md); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)); overflow: hidden; transition: transform var(--t-mid) var(--ease), border-color var(--t-mid); transform-style: preserve-3d; }
+.rh-cat::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-mid); background: radial-gradient(340px 200px at var(--lx, 50%) var(--ly, 0%), color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%); }
+.rh-cat:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-4px); }
+.rh-cat:hover::before { opacity: 1; }
+.rh-cat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-4); }
+.rh-cat-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.rh-cat-code { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--text-dim); }
+.rh-cat h3 { font-size: 19px; text-transform: uppercase; }
+.rh-cat p { font-size: 13px; color: var(--text-dim); margin-top: 5px; }
+.rh-cat .rh-cat-count { margin-top: var(--s-4); font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.rh-cat.soon { opacity: 0.72; }
+.rh-cat.soon .rh-cat-count { color: var(--text-dim); }
+.rh-cat-soon-tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 7px; }
+
+/* ============================================================
+   Cartes produit — tuile pleine image + overlays HUD
+   ============================================================ */
+.rh-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-4); }
+.rh-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.rh-card { position: relative; display: block; border-radius: var(--r-md); border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 5; background: #05080f; transition: transform var(--t-mid) var(--ease), border-color var(--t-mid), box-shadow var(--t-mid); transform-style: preserve-3d; will-change: transform; }
+.rh-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 26px 70px -34px color-mix(in srgb, var(--accent) 85%, black); }
+.rh-card-media { position: absolute; inset: 0; }
+.rh-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--t-slow) var(--ease), filter var(--t-slow); transform: translateZ(0); }
+.rh-card:hover .rh-card-media img { transform: scale(1.05); }
+.rh-card-scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(4, 7, 14, 0.28) 0%, transparent 22%, transparent 46%, rgba(4, 7, 14, 0.55) 74%, rgba(4, 7, 14, 0.94) 100%); }
+.rh-card-glow { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-mid); box-shadow: inset 0 0 60px -10px color-mix(in srgb, var(--accent) 55%, transparent); pointer-events: none; }
+.rh-card:hover .rh-card-glow { opacity: 1; }
+.rh-card-scan { position: absolute; left: 0; right: 0; height: 30%; top: -30%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent); opacity: 0; pointer-events: none; }
+.rh-card:hover .rh-card-scan { opacity: 1; animation: rh-cardscan 1.4s var(--ease) infinite; }
+@keyframes rh-cardscan { 0% { top: -30%; } 100% { top: 100%; } }
+.rh-card-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; z-index: 3; }
+.rh-card-dossier { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--mist); background: rgba(4, 7, 14, 0.72); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 7px; backdrop-filter: blur(4px); }
+.rh-card-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
+.rh-card-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px; z-index: 3; display: grid; gap: 10px; }
+.rh-card-feats { display: flex; flex-wrap: wrap; gap: 5px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height var(--t-mid), opacity var(--t-mid); }
+.rh-card:hover .rh-card-feats, .rh-card:focus-within .rh-card-feats { max-height: 60px; opacity: 1; }
+.rh-feat { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--mist); border: 1px solid var(--line-strong); border-radius: 5px; padding: 3px 7px; background: rgba(4, 7, 14, 0.6); }
+.rh-card-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.rh-card-price { display: flex; flex-direction: column; }
+.rh-card-price .now { font-family: var(--font-mono); font-size: 18px; color: var(--white); font-weight: 700; line-height: 1; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 5px; }
+.rh-card-price .sub { font-size: 10px; color: var(--text-dim); font-family: var(--font-mono); margin-top: 4px; }
+.rh-card-price .was { text-decoration: line-through; opacity: 0.65; font-size: 11px; font-weight: 400; }
+.rh-card-actions { display: flex; gap: 6px; }
+.rh-add { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; font-family: var(--font-title); color: #001016; background: linear-gradient(120deg, var(--accent), var(--accent-2)); transition: transform var(--t-fast), box-shadow var(--t-mid); box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 80%, black); }
+.rh-add:hover { box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 90%, black); }
+.rh-add:active { transform: scale(0.95); }
+.rh-eye { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line-strong); background: rgba(4, 7, 14, 0.6); color: var(--white); backdrop-filter: blur(4px); transition: border-color var(--t-fast), background var(--t-fast); }
+.rh-eye:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.rh-livraison { position: absolute; bottom: 12px; left: 12px; display: none; }
+
+/* Rail offres */
+.rh-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 240px); gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s-4); scrollbar-width: thin; }
+.rh-rail > * { scroll-snap-align: start; }
+.rh-rail::-webkit-scrollbar { height: 8px; }
+.rh-rail::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
+
+/* Carrousel offres : défilement continu vers la droite */
+.rh-offers-marquee { position: relative; overflow: hidden; padding: 6px 0 var(--s-4); -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.rh-offers-track { display: flex; gap: var(--s-4); width: max-content; will-change: transform; animation: rh-offers 52s linear infinite; }
+.rh-offers-track > * { width: 232px; flex: none; }
+.rh-offers-marquee:hover .rh-offers-track, .rh-offers-marquee:focus-within .rh-offers-track { animation-play-state: paused; }
+@keyframes rh-offers { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* ============================================================
+   Discovery Hub — terminaux
+   ============================================================ */
+.rh-discovery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.rh-terminal { position: relative; border-radius: var(--r-lg); padding: var(--s-8); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), rgba(6, 13, 28, 0.75)); overflow: hidden; }
+.rh-terminal::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 220px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); }
+.rh-terminal-head { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s-4); position: relative; }
+.rh-terminal-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.rh-terminal h3 { font-size: 21px; text-transform: uppercase; }
+.rh-terminal-code { margin-left: auto; }
+.rh-terminal { counter-reset: sig; transition: border-color var(--t-mid), box-shadow var(--t-mid); }
+.rh-terminal:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 24px 60px -40px color-mix(in srgb, var(--accent) 80%, black); }
+.rh-terminal > p { color: var(--text-dim); font-size: 14px; margin-bottom: var(--s-6); position: relative; }
+.rh-signal { counter-increment: sig; display: flex; align-items: center; gap: 14px; padding: 15px 12px; margin-inline: -12px; border-top: 1px solid var(--line); border-radius: 12px; position: relative; transition: background var(--t-fast), transform var(--t-mid) var(--ease); }
+.rh-signal::before { content: counter(sig, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; color: color-mix(in srgb, var(--accent) 85%, white); align-self: flex-start; margin-top: 3px; min-width: 22px; opacity: 0.7; transition: opacity var(--t-fast); }
+.rh-signal::after { content: "↗"; position: absolute; right: 12px; top: 15px; color: var(--accent); opacity: 0; transform: translateX(-6px); transition: opacity var(--t-fast), transform var(--t-fast); pointer-events: none; }
+.rh-signal:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); transform: translateX(4px); }
+.rh-signal:hover::before { opacity: 1; }
+.rh-signal:hover::after { opacity: 0.9; transform: none; }
+.rh-signal:hover .s-tag { border-color: var(--accent); box-shadow: 0 0 16px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
+.rh-signal .s-name { font-weight: 600; font-family: var(--font-title); }
+.rh-signal .s-desc { font-size: 13px; color: var(--text-dim); }
+.rh-signal .s-tag { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px; padding: 3px 10px; white-space: nowrap; transition: border-color var(--t-fast), box-shadow var(--t-fast); align-self: flex-start; margin-top: 2px; }
+.rh-signal .s-replaces { font-size: 11px; color: var(--text-dim); }
+.rh-verified-line { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--verified); margin-top: 4px; letter-spacing: 0.04em; }
+
+/* ============================================================
+   Trust strip
+   ============================================================ */
+.rh-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.rh-trust-item { display: flex; gap: 14px; align-items: flex-start; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-md); background: rgba(255, 255, 255, 0.02); }
+.rh-trust-item .ico { color: var(--cyan); flex: none; }
+.rh-trust-item h4 { font-size: 15px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.01em; }
+.rh-trust-item p { font-size: 13px; color: var(--text-dim); }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.rh-footer { border-top: 1px solid var(--line); padding: var(--s-16) 0 var(--s-8); margin-top: var(--s-12); position: relative; }
+.rh-footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s-8); }
+.rh-footer h5 { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); margin-bottom: var(--s-4); }
+.rh-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rh-footer a { color: var(--text-dim); font-size: 14px; }
+.rh-footer a:hover { color: var(--white); }
+.rh-footer-bottom { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid var(--line); color: var(--text-dim); font-size: 12.5px; font-family: var(--font-mono); }
+.rh-demo-note { font-family: var(--font-mono); font-size: 12px; color: var(--warning); }
+
+/* ============================================================
+   Command palette
+   ============================================================ */
+.rh-overlay { position: fixed; inset: 0; z-index: 200; display: none; background: rgba(4, 7, 14, 0.72); backdrop-filter: blur(7px); align-items: flex-start; justify-content: center; padding-top: 12vh; }
+.rh-overlay.open { display: flex; }
+.rh-palette { width: min(640px, 92vw); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9); overflow: hidden; animation: rh-pop var(--t-mid) var(--ease); }
+@keyframes rh-pop { from { transform: translateY(10px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+.rh-palette-input { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.rh-palette-input svg { color: var(--cyan); }
+.rh-palette-input input { flex: 1; background: transparent; border: 0; outline: none; color: var(--white); font-size: 16px; font-family: var(--font-mono); }
+.rh-palette-list { max-height: 52vh; overflow: auto; padding: 8px; }
+.rh-palette-group { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); padding: 10px 12px 4px; }
+.rh-palette-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; cursor: pointer; }
+.rh-palette-item .tag { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.rh-palette-item.active, .rh-palette-item:hover { background: rgba(0, 224, 255, 0.1); }
+.rh-palette-foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--text-dim); font-size: 11px; font-family: var(--font-mono); }
+.rh-palette-foot kbd { border: 1px solid var(--line-strong); border-radius: 5px; padding: 1px 6px; }
+
+/* ============================================================
+   Quick view — dossier
+   ============================================================ */
+.rh-qv { width: min(920px, 94vw); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; animation: rh-pop var(--t-mid) var(--ease); max-height: 90vh; }
+.rh-qv-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; }
+.rh-qv-media { background: #05080f; position: relative; aspect-ratio: 4 / 5; }
+.rh-qv-media img { width: 100%; height: 100%; object-fit: cover; }
+.rh-qv-media .rh-card-scrim { background: linear-gradient(to right, transparent 60%, rgba(19, 28, 44, 0.9)); }
+.rh-qv-body { padding: var(--s-8); overflow: auto; }
+.rh-qv-body .rh-card-cat { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.rh-qv-body h3 { font-size: 26px; text-transform: uppercase; margin-top: 6px; }
+.rh-qv-body .rh-qv-tag { color: var(--text-dim); margin: 6px 0 var(--s-4); }
+.rh-qv-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: var(--s-4); }
+.rh-qv-price .now { font-family: var(--font-mono); font-size: 26px; color: var(--white); font-weight: 700; }
+.rh-qv-price .was { font-family: var(--font-mono); color: var(--text-dim); text-decoration: line-through; }
+.rh-qv-price .per { font-size: 12px; color: var(--text-dim); }
+.rh-qv-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: var(--s-4) 0; }
+.rh-qv-spec { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.rh-qv-spec .k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
+.rh-qv-spec .v { font-size: 14px; color: var(--white); margin-top: 3px; }
+.rh-qv-restr { font-size: 13px; color: var(--text-dim); border-left: 2px solid var(--warning); padding-left: 12px; margin: var(--s-4) 0; }
+.rh-qv-actions { display: flex; gap: 12px; align-items: center; margin-top: var(--s-4); }
+.rh-qv-close { position: absolute; top: 14px; right: 14px; z-index: 4; }
+
+/* ============================================================
+   Toasts
+   ============================================================ */
+.rh-toasts { position: fixed; right: 20px; bottom: 20px; z-index: 260; display: grid; gap: 10px; }
+.rh-toast { display: flex; align-items: center; gap: 12px; padding: 13px 16px; min-width: 260px; background: var(--surface); border: 1px solid var(--line-strong); border-left: 3px solid var(--verified); border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85); animation: rh-toast-in var(--t-slow) var(--ease); font-size: 14px; }
+.rh-toast .ico { color: var(--verified); }
+.rh-toast .mono { color: var(--text-dim); font-size: 12px; }
+@keyframes rh-toast-in { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ============================================================
+   Partage d'une découverte (modale) + contributions
+   ============================================================ */
+.rh-submit { width: min(560px, 94vw); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; animation: rh-pop var(--t-mid) var(--ease); max-height: 92vh; display: flex; flex-direction: column; }
+.rh-submit-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.rh-submit-head h3 { font-size: 18px; text-transform: uppercase; }
+.rh-submit-head .tech { display: block; margin-top: 2px; }
+.rh-submit form { padding: 20px; display: grid; gap: 14px; overflow: auto; }
+.rh-submit textarea.rh-input { resize: vertical; min-height: 84px; font-family: var(--font-body); }
+.rh-submit select.rh-input { appearance: none; }
+[data-submit-err] { color: var(--error); font-size: 12.5px; min-height: 16px; font-family: var(--font-mono); }
+.rh-submit-note { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 8px; }
+
+.rh-shares { display: grid; }
+.rh-share-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.rh-share-row:last-child { border-bottom: 0; }
+.rh-share-row .s-name a { font-family: var(--font-title); font-weight: 600; color: var(--white); transition: color var(--t-fast); }
+.rh-share-row .s-name a:hover { color: var(--cyan); }
+.rh-share-row .s-meta { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); margin-top: 3px; }
+
+/* Découverte cliquable + auteur */
+.rh-signal .s-name a { color: var(--white); transition: color var(--t-fast); }
+.rh-signal .s-name a:hover { color: var(--accent); }
+.rh-signal .s-author { font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); margin-top: 2px; }
+.rh-signal .s-author a { color: var(--accent); }
+.rh-signal .s-author a:hover { text-decoration: underline; }
+
+/* ============================================================
+   Loader cinématique — OPERATOR boot
+   ============================================================ */
+.rh-loader { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #08122a, #04070e 70%); transition: opacity 500ms var(--ease), visibility 500ms; overflow: hidden; }
+.rh-loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.rh-loader .rh-scanlines { opacity: 0.6; }
+.rh-loader-flare { position: absolute; width: 140%; height: 2px; top: 50%; left: -20%; background: linear-gradient(90deg, transparent, rgba(0, 224, 255, 0.7), transparent); filter: blur(1px); opacity: 0; }
+.rh-loader.reveal .rh-loader-flare { animation: rh-flare 0.5s var(--ease); }
+@keyframes rh-flare { 0% { opacity: 0; transform: scaleX(0.2); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.4); } }
+.rh-loader-card { width: min(520px, 90vw); position: relative; z-index: 2; }
+.rh-loader-logo { width: 76px; height: 76px; margin: 0 auto var(--s-6); filter: drop-shadow(0 0 20px rgba(0, 224, 255, 0.5)); animation: rh-logo-breathe 2.4s var(--ease) infinite; }
+@keyframes rh-logo-breathe { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(0, 224, 255, 0.4)); } 50% { transform: scale(1.04); filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.6)); } }
+.rh-loader-title { text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; color: var(--text-dim); text-transform: uppercase; margin-bottom: var(--s-6); }
+.rh-loader-title b { color: var(--cyan); }
+.rh-loader-log { font-family: var(--font-mono); font-size: 12.5px; color: var(--cool-gray); display: grid; gap: 5px; min-height: 108px; margin-bottom: var(--s-4); }
+.rh-loader-log div { opacity: 0; }
+.rh-loader-log .ok { color: var(--verified); }
+.rh-loader-log .lock { color: var(--cyan); }
+.rh-loader-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; position: relative; }
+.rh-loader-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet)); box-shadow: 0 0 16px rgba(0, 224, 255, 0.6); transition: width 120ms linear; }
+.rh-loader-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 10px; letter-spacing: 0.08em; }
+.rh-loader-meta .pct { color: var(--white); }
+.rh-loader-skip { margin-top: var(--s-6); text-align: center; }
+.rh-loader-skip button { color: var(--text-dim); background: rgba(6, 13, 28, 0.6); border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; transition: color var(--t-fast), border-color var(--t-fast); }
+.rh-loader-skip button:hover { color: var(--white); border-color: var(--cyan); box-shadow: 0 0 20px -6px rgba(0, 224, 255, 0.5); }
+
+/* ============================================================
+   Shop / product pages
+   ============================================================ */
+.rh-shop-head { padding: var(--s-12) 0 var(--s-6); }
+.rh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-8); align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: rgba(6, 13, 28, 0.5); }
+.rh-filter { padding: 8px 14px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); border: 1px solid var(--line-strong); background: transparent; transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast); }
+.rh-filter:hover { color: var(--white); border-color: var(--accent); }
+.rh-filter.active { color: #001016; background: linear-gradient(120deg, var(--cyan), var(--blue)); border-color: transparent; }
+.rh-filter-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 4px; }
+.rh-product { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); padding: var(--s-12) 0; align-items: start; }
+.rh-product-media { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; background: #05080f; }
+.rh-product-media img { width: 100%; height: 100%; object-fit: cover; }
+.rh-product h1 { font-size: clamp(30px, 5vw, 52px); text-transform: uppercase; letter-spacing: -0.02em; margin: 10px 0; }
+.rh-product-price { display: flex; align-items: baseline; gap: 12px; margin: var(--s-4) 0; }
+.rh-product-price .now { font-family: var(--font-mono); font-size: 34px; color: var(--white); font-weight: 700; }
+.rh-breadcrumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); display: flex; gap: 8px; }
+.rh-breadcrumb a:hover { color: var(--cyan); }
+
+/* ============================================================
+   Pages secondaires (how-it-works, support, account, cart, checkout, legal)
+   ============================================================ */
+.rh-pagehead { padding: var(--s-12) 0 var(--s-6); }
+.rh-pagehead h1 { font-size: clamp(32px, 6vw, 60px); text-transform: uppercase; letter-spacing: -0.02em; margin: 10px 0; }
+.rh-pagehead p { color: var(--text-dim); max-width: 56ch; font-size: 15px; }
+.rh-panel { border: 1px solid var(--line); border-radius: var(--r-md); background: rgba(255, 255, 255, 0.02); padding: var(--s-6); }
+
+/* Steps */
+.rh-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.rh-step { position: relative; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-6); background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008)); overflow: hidden; }
+.rh-step::before { content: ""; position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(300px 160px at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%); }
+.rh-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-4); position: relative; }
+.rh-step-n { font-family: var(--font-mono); font-size: 30px; font-weight: 700; color: color-mix(in srgb, var(--accent) 80%, white); line-height: 1; }
+.rh-step-ico { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.rh-step h3 { font-size: 17px; text-transform: uppercase; position: relative; }
+.rh-step p { font-size: 13px; color: var(--text-dim); margin-top: 6px; position: relative; }
+.rh-step-code { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.1em; margin-top: 10px; display: block; position: relative; }
+
+/* FAQ */
+.rh-faq { display: grid; gap: 10px; max-width: 860px; }
+.rh-faq details { border: 1px solid var(--line); border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.02); overflow: hidden; }
+.rh-faq summary { list-style: none; cursor: pointer; padding: 16px 18px; font-family: var(--font-title); font-weight: 600; font-size: 15.5px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rh-faq summary::-webkit-details-marker { display: none; }
+.rh-faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--cyan); font-size: 20px; transition: transform var(--t-fast); }
+.rh-faq details[open] summary::after { transform: rotate(45deg); }
+.rh-faq details[open] summary { color: var(--cyan); }
+.rh-faq p { padding: 0 18px 16px; color: var(--text-dim); font-size: 14px; }
+
+/* Support channels */
+.rh-channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.rh-channel { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-6); background: rgba(255, 255, 255, 0.02); display: grid; gap: 10px; transition: border-color var(--t-mid), transform var(--t-mid); }
+.rh-channel:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-3px); }
+.rh-channel .ico { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.rh-channel h3 { font-size: 16px; text-transform: uppercase; }
+.rh-channel p { font-size: 13px; color: var(--text-dim); flex: 1; }
+.rh-channel a { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Account */
+.rh-account { display: grid; grid-template-columns: 260px 1fr; gap: var(--s-8); align-items: start; }
+.rh-account-side { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-6); background: rgba(255, 255, 255, 0.02); position: sticky; top: 84px; }
+.rh-account-id { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s-6); }
+.rh-avatar { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #001016; background: linear-gradient(120deg, var(--cyan), var(--violet)); font-family: var(--font-title); font-weight: 800; }
+.rh-account-nav { display: grid; gap: 4px; }
+.rh-account-nav a { padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--text-dim); font-family: var(--font-mono); }
+.rh-account-nav a.active, .rh-account-nav a:hover { background: rgba(0, 224, 255, 0.08); color: var(--white); }
+.rh-metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-bottom: var(--s-6); }
+.rh-metric { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4) var(--s-6); background: rgba(255, 255, 255, 0.02); }
+.rh-metric .v { font-family: var(--font-mono); font-size: 26px; color: var(--white); }
+.rh-metric .l { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); margin-top: 4px; }
+
+/* Tables (orders / cart) */
+.rh-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.rh-table th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 16px; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--line); }
+.rh-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rh-table tr:last-child td { border-bottom: 0; }
+.rh-table .mono { font-family: var(--font-mono); color: var(--text-dim); font-size: 12.5px; }
+.rh-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; }
+.rh-pill.on { color: var(--verified); border: 1px solid rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.08); }
+.rh-pill.off { color: var(--text-dim); border: 1px solid var(--line-strong); }
+
+/* Cart / checkout */
+.rh-cart { display: grid; grid-template-columns: 1fr 340px; gap: var(--s-8); align-items: start; }
+.rh-cart-line { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rh-cart-line img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.rh-cart-line h4 { font-size: 15px; }
+.rh-cart-line .meta { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); margin-top: 3px; }
+.rh-cart-line .price { font-family: var(--font-mono); font-weight: 700; }
+.rh-remove { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 0; background: transparent; border: 0; cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cool-gray); transition: color var(--t-fast); }
+.rh-remove:hover { color: var(--error); }
+.rh-cart-empty { padding: 40px 0; text-align: center; color: var(--text-dim); font-family: var(--font-mono); }
+
+/* Lecteur audio d'ambiance (caché) */
+.rh-yt { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1; }
+.rh-summary { border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: var(--s-6); background: rgba(255, 255, 255, 0.02); position: sticky; top: 84px; }
+.rh-summary-row { display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px; }
+.rh-summary-row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 16px; font-size: 18px; font-family: var(--font-mono); font-weight: 700; }
+.rh-form { display: grid; gap: 14px; }
+.rh-field { display: grid; gap: 6px; }
+.rh-field label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
+.rh-input { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: rgba(6, 13, 28, 0.6); color: var(--white); font-size: 15px; font-family: var(--font-body); outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.rh-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 224, 255, 0.12); }
+.rh-radio-group { display: grid; gap: 8px; }
+.rh-radio { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; transition: border-color var(--t-fast); }
+.rh-radio:hover { border-color: var(--cyan); }
+.rh-radio input { accent-color: var(--cyan); width: 16px; height: 16px; }
+.rh-checkout { display: grid; grid-template-columns: 1fr 340px; gap: var(--s-8); align-items: start; }
+.rh-secure-note { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--verified); letter-spacing: 0.04em; }
+
+/* Legal */
+.rh-legal { display: grid; grid-template-columns: 240px 1fr; gap: var(--s-8); align-items: start; }
+.rh-legal-nav { position: sticky; top: 84px; display: grid; gap: 4px; }
+.rh-legal-nav a { padding: 10px 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); }
+.rh-legal-nav a.active, .rh-legal-nav a:hover { background: rgba(0, 224, 255, 0.08); color: var(--white); }
+.rh-legal-body { max-width: 760px; }
+.rh-legal-body h2 { font-size: 20px; text-transform: uppercase; margin: var(--s-8) 0 10px; }
+.rh-legal-body h2:first-child { margin-top: 0; }
+.rh-legal-body p { color: var(--text-dim); font-size: 15px; line-height: 1.7; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1200px) { .rh-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1024px) {
+  .rh-cats, .rh-trust, .rh-steps, .rh-channels { grid-template-columns: repeat(2, 1fr); }
+  .rh-grid, .rh-grid-4 { grid-template-columns: repeat(3, 1fr); }
+  .rh-footer-grid { grid-template-columns: 1fr 1fr; }
+  .rh-qv-grid, .rh-product, .rh-account, .rh-cart, .rh-checkout, .rh-legal { grid-template-columns: 1fr; }
+  .rh-account-side, .rh-summary, .rh-account-nav, .rh-legal-nav { position: static; }
+  .rh-legal-nav { display: flex; flex-wrap: wrap; }
+  .rh-qv-media { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 860px) {
+  .rh-nav, .rh-cmdk-label { display: none; }
+  .rh-discovery { grid-template-columns: 1fr; }
+  .rh-menu-body { grid-template-columns: 1fr; gap: var(--s-8); align-content: start; padding-top: var(--s-8); }
+  .rh-menu { grid-template-rows: auto 1fr auto; overflow-y: auto; }
+}
+@media (max-width: 560px) {
+  .rh-cats, .rh-trust, .rh-grid, .rh-grid-4, .rh-steps, .rh-channels { grid-template-columns: 1fr 1fr; }
+  .rh-metric-grid { grid-template-columns: 1fr 1fr; }
+  .rh-hero h1 { font-size: clamp(32px, 11vw, 46px); }
+  .rh-section { padding: var(--s-12) 0; }
+  .rh-footer-grid { grid-template-columns: 1fr; }
+  .rh-hero-stats { gap: var(--s-4); }
+  .rh-card-price .now { font-size: 16px; }
+  .rh-cart-line { grid-template-columns: 48px 1fr; }
+  .rh-cart-line .price { grid-column: 2; }
+}
+
+/* ============================================================
+   Réduction des animations & version allégée
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .rh-scanlines, .rh-scanbeam, canvas.rh-net, canvas.rh-gl, .rh-card-scan, .rh-marquee-track { display: none; }
+  .rh-loader, .rh-transition { display: none; }
+  body.rh-js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .rh-menu .rh-menu-link { opacity: 1 !important; transform: none !important; }
+  .rh-offers-track { animation: none !important; transform: none !important; }
+  .rh-offers-marquee { overflow-x: auto; }
+}
+body[data-lite="true"] .rh-scanlines,
+body[data-lite="true"] .rh-scanbeam,
+body[data-lite="true"] canvas.rh-net,
+body[data-lite="true"] canvas.rh-gl,
+body[data-lite="true"] .rh-grid-layer,
+body[data-lite="true"] .rh-card-scan { display: none; }
+body[data-lite="true"] .rh-card, body[data-lite="true"] .rh-cat { will-change: auto; }
+</style></head>
+<body>
+<a href="#main" class="skip-link">Aller au contenu</a>
+<div class="rh-backdrop" aria-hidden="true"><canvas class="rh-gl"></canvas><div class="rh-grid-layer"></div><canvas class="rh-net"></canvas><div class="rh-scanbeam"></div><div class="rh-scanlines"></div><div class="rh-vignette"></div></div>
+<div class="rh-transition" data-transition aria-hidden="true"><div class="rh-transition-bar"><i></i></div><div class="rh-transition-label">TRANSFERT DE SESSION · <b>CANAL SÉCURISÉ</b></div></div>
+
+<header class="rh-header"><div class="rh-container">
+  <a class="rh-brand" href="index.html" aria-label="RevolutionHub, accueil"><svg width="36" height="36" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g36" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#00E0FF"/><stop offset="0.55" stop-color="#3882F6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><circle cx="24" cy="24" r="21" stroke="url(#g36)" stroke-width="1.5" opacity="0.5"/><circle cx="24" cy="24" r="15.5" stroke="url(#g36)" stroke-width="2"/><circle cx="45" cy="24" r="2.4" fill="#00E0FF"/><circle cx="24" cy="3" r="1.8" fill="#8B5CF6"/><path d="M17 16.5h4.7c2.9 0 4.8 1.6 4.8 4.1 0 1.8-1 3.1-2.6 3.7l3 6.7h-3.3l-2.6-6.1H20v6.1h-3V16.5Zm3 6.2h1.6c1.3 0 2.1-.7 2.1-1.9s-.8-1.8-2.1-1.8H20v3.7Z" fill="url(#g36)"/><path d="M27.6 16.5h2.9v5.9h.2l3.4-5.9h.3v15.2h-3v-5.8h-.2l-3.6 5.8h-.2V16.5Z" fill="#E6EDF3" opacity="0.9"/></svg><span class="rh-name">Revolution<b>Hub</b></span></a>
+  <nav class="rh-nav" aria-label="Navigation principale"><a href="shop.html">Shop</a><a href="discovery.html">Discovery Hub</a><a href="how-it-works.html">Comment ça marche</a><a href="support.html">Support</a></nav>
+  <div class="rh-header-tools">
+    <button class="rh-cmdk" data-open-palette type="button" aria-label="Ouvrir la palette de commandes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="rh-cmdk-label">RECHERCHER</span><kbd>⌘K</kbd></button>
+    <button class="rh-icon-btn rh-sound-btn" data-sound type="button" aria-pressed="false" aria-label="Activer la musique d’ambiance" title="Musique d’ambiance"><span class="rh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <a class="rh-icon-btn" href="account.html" aria-label="Mon compte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <a class="rh-icon-btn" href="cart.html" aria-label="Panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 12.3a1 1 0 0 0 1 .7h8.7a1 1 0 0 0 1-.8L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="rh-cart-count" data-cart-count>0</span></a>
+    <button class="rh-icon-btn rh-menu-btn" data-open-menu type="button" aria-label="Ouvrir le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<div class="rh-marquee" aria-hidden="true"><div class="rh-marquee-track"><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span><span><b>◆</b> ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span><b>◆</b> LIVRAISON 5–30 MIN</span><span><b>◆</b> SUPPORT HUMAIN 7J/7</span><span><b>◆</b> GARANTIE REMPLACEMENT</span><span><b>◆</b> 30 DOSSIERS ACTIFS</span><span><b>◆</b> Tous les systèmes opérationnels</span></div></div>
+<main id="main" class="rh-page">
+  <section class="rh-pagehead"><div class="rh-container">
+    <div class="rh-breadcrumb"><a href="index.html">RH</a> <span>/</span> <span class="tech-accent">OPÉRATEUR</span></div>
+    <span class="kicker" style="margin-top:16px;display:inline-flex">Espace opérateur</span>
+    <h1>Mon compte</h1><p class="rh-demo-note">Aperçu de démonstration — données fictives.</p>
+  </div></section>
+  <section class="rh-section" style="padding-top:0"><div class="rh-container"><div class="rh-account">
+    <aside class="rh-account-side">
+      <div class="rh-account-id"><span class="rh-avatar">RO</span><div><div style="font-weight:700">Opérateur</div><div class="tech">RH-OP-2041</div></div></div>
+      <nav class="rh-account-nav" aria-label="Navigation du compte"><a class="active" href="#" aria-current="page">Tableau de bord</a><a href="#">Mes accès</a><a href="#">Commandes</a><a href="cart.html">Panier</a><a href="#">Paramètres</a></nav>
+    </aside>
+    <div>
+      <div class="rh-metric-grid"><div class="rh-metric"><div class="v">2</div><div class="l">Accès actifs</div></div><div class="rh-metric"><div class="v">3</div><div class="l">Commandes</div></div><div class="rh-metric"><div class="v">15,47 €</div><div class="l">Total dépensé</div></div></div>
+      <div class="rh-section-head" style="margin-bottom:16px"><div><span class="kicker">Historique</span><h2 style="font-size:24px">Mes commandes</h2></div><a class="rh-link" href="shop.html">Nouvel accès <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+      <table class="rh-table"><thead><tr><th>Dossier</th><th>Produit</th><th>Date</th><th>Renouvellement</th><th>Statut</th><th style="text-align:right">Prix</th></tr></thead><tbody>
+        <tr><td class="mono">RH-CMD-2041</td><td>Spotify · Premium</td><td class="mono">19.07.2026</td><td class="mono">19.08.2026</td><td><span class="rh-pill on">Actif</span></td><td class="mono" style="text-align:right;color:var(--white)">4,49 €</td></tr><tr><td class="mono">RH-CMD-2033</td><td>Netflix · Profil privé</td><td class="mono">12.07.2026</td><td class="mono">12.08.2026</td><td><span class="rh-pill on">Actif</span></td><td class="mono" style="text-align:right;color:var(--white)">4,99 €</td></tr><tr><td class="mono">RH-CMD-1998</td><td>PlayStation Plus</td><td class="mono">02.07.2026</td><td class="mono">—</td><td><span class="rh-pill off">Expiré</span></td><td class="mono" style="text-align:right;color:var(--white)">5,99 €</td></tr>
+      </tbody></table>
+      <div class="rh-section-head" style="margin:40px 0 12px"><div><span class="kicker" style="color:var(--violet)">Communauté</span><h2 style="font-size:24px">Mes découvertes partagées</h2></div><button class="rh-link" data-open-submit type="button" style="background:transparent;border:0;padding:0;cursor:pointer">Partager <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div>
+      <div class="rh-panel">
+        <div class="rh-shares" data-my-shares></div>
+        <div class="rh-shares">
+          <div class="rh-share-row"><div><div class="s-name"><a href="https://freetubeapp.io" target="_blank" rel="noopener noreferrer">FreeTube ↗</a></div><div class="s-meta">Plateforme gratuite · 12.07.2026 · Client YouTube libre, sans pub.</div></div><span class="rh-pill on">Publié</span></div><div class="rh-share-row"><div><div class="s-name"><a href="https://immich.app" target="_blank" rel="noopener noreferrer">Immich ↗</a></div><div class="s-meta">Alternative · 20.07.2026 · Alternative auto-hébergée à Google Photos.</div></div><span class="rh-pill on">Publié</span></div><div class="rh-share-row"><div><div class="s-name"><a href="https://pi-hole.net" target="_blank" rel="noopener noreferrer">Pi-hole ↗</a></div><div class="s-meta">Plateforme gratuite · 21.07.2026 · Bloqueur de pub réseau.</div></div><span class="rh-pill off">En vérification</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div></section></main>
+<footer class="rh-footer" id="footer"><div class="rh-container">
+  <div class="rh-footer-grid">
+    <div><a class="rh-brand" href="index.html" style="margin-bottom:16px"><svg width="36" height="36" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g36" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#00E0FF"/><stop offset="0.55" stop-color="#3882F6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><circle cx="24" cy="24" r="21" stroke="url(#g36)" stroke-width="1.5" opacity="0.5"/><circle cx="24" cy="24" r="15.5" stroke="url(#g36)" stroke-width="2"/><circle cx="45" cy="24" r="2.4" fill="#00E0FF"/><circle cx="24" cy="3" r="1.8" fill="#8B5CF6"/><path d="M17 16.5h4.7c2.9 0 4.8 1.6 4.8 4.1 0 1.8-1 3.1-2.6 3.7l3 6.7h-3.3l-2.6-6.1H20v6.1h-3V16.5Zm3 6.2h1.6c1.3 0 2.1-.7 2.1-1.9s-.8-1.8-2.1-1.8H20v3.7Z" fill="url(#g36)"/><path d="M27.6 16.5h2.9v5.9h.2l3.4-5.9h.3v15.2h-3v-5.8h-.2l-3.6 5.8h-.2V16.5Z" fill="#E6EDF3" opacity="0.9"/></svg><span class="rh-name">Revolution<b>Hub</b></span></a><p style="color:var(--text-dim);font-size:14px;max-width:34ch">ACCÉDER · CONNECTER · RÉVOLUTIONNER. Le field station de tes accès digitaux.</p><p class="rh-demo-note" style="margin-top:16px">Démonstration — données et prix illustratifs.</p></div>
+    <div><h5>Shop</h5><ul><li><a href="shop.html">Streaming</a></li><li><a href="shop.html">Sport</a></li><li><a href="shop.html">Musique</a></li><li><a href="shop.html">Gaming</a></li></ul></div>
+    <div><h5>Découvrir</h5><ul><li><a href="discovery.html">Discovery Hub</a></li><li><a href="discovery.html">Plateformes gratuites</a></li><li><a href="discovery.html">Alternatives</a></li></ul></div>
+    <div><h5>Aide</h5><ul><li><a href="how-it-works.html">Comment ça marche</a></li><li><a href="support.html">Support</a></li><li><a href="account.html">Mon compte</a></li><li><a href="legal-terms.html">Conditions</a></li><li><a href="legal-privacy.html">Confidentialité</a></li></ul></div>
+  </div>
+  <div class="rh-footer-bottom"><span>© 2026 RevolutionHub — field station fictif, sans affiliation réelle.</span><span>tty/0 :: FIELD STATION 01 · uptime 99,98 % · il y a 3 min</span></div>
+</div></footer>
+<div class="rh-menu" data-menu role="dialog" aria-modal="true" aria-label="Menu principal">
+  <div class="rh-menu-head"><a class="rh-brand" href="index.html"><svg width="36" height="36" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g36" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#00E0FF"/><stop offset="0.55" stop-color="#3882F6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><circle cx="24" cy="24" r="21" stroke="url(#g36)" stroke-width="1.5" opacity="0.5"/><circle cx="24" cy="24" r="15.5" stroke="url(#g36)" stroke-width="2"/><circle cx="45" cy="24" r="2.4" fill="#00E0FF"/><circle cx="24" cy="3" r="1.8" fill="#8B5CF6"/><path d="M17 16.5h4.7c2.9 0 4.8 1.6 4.8 4.1 0 1.8-1 3.1-2.6 3.7l3 6.7h-3.3l-2.6-6.1H20v6.1h-3V16.5Zm3 6.2h1.6c1.3 0 2.1-.7 2.1-1.9s-.8-1.8-2.1-1.8H20v3.7Z" fill="url(#g36)"/><path d="M27.6 16.5h2.9v5.9h.2l3.4-5.9h.3v15.2h-3v-5.8h-.2l-3.6 5.8h-.2V16.5Z" fill="#E6EDF3" opacity="0.9"/></svg><span class="rh-name">Revolution<b>Hub</b></span></a><button class="rh-icon-btn" data-close-menu type="button" aria-label="Fermer le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="rh-menu-body">
+    <nav class="rh-menu-links" aria-label="Navigation">
+      <a class="rh-menu-link" href="shop.html"><span class="idx">01</span>Shop</a><a class="rh-menu-link" href="discovery.html"><span class="idx">02</span>Discovery Hub</a><a class="rh-menu-link" href="how-it-works.html"><span class="idx">03</span>Comment ça marche</a><a class="rh-menu-link" href="support.html"><span class="idx">04</span>Support</a><a class="rh-menu-link" href="account.html"><span class="idx">05</span>Mon compte</a><a class="rh-menu-link" href="cart.html"><span class="idx">06</span>Panier</a>
+    </nav>
+    <div class="rh-menu-aside">
+      <div><div class="tech" style="margin-bottom:12px">// secteurs actifs</div><div class="rh-menu-sectors">
+        <a class="rh-menu-sector" href="shop.html" data-accent="cyan"><span class="d"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7L8 5Z"/></svg> Streaming</a><a class="rh-menu-sector" href="shop.html" data-accent="blue"><span class="d"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M9 16h6M8 20h8M12 13v3"/></svg> Sport</a><a class="rh-menu-sector" href="shop.html" data-accent="violet"><span class="d"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 14 3-16 3 12 2-4h3"/></svg> Musique</a><a class="rh-menu-sector" href="shop.html" data-accent="magenta"><span class="d"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg> Social</a><a class="rh-menu-sector" href="shop.html" data-accent="indigo"><span class="d"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 12v-1M6.5 12.5h3M15 12h.01M18 13h.01"/></svg> Gaming</a>
+      </div></div>
+      <div class="rh-menu-status">
+        <div class="row"><span>Statut système</span><b>Tous les systèmes opérationnels</b></div>
+        <div class="row"><span>Disponibilité</span><span>99,98 %</span></div>
+        <div class="row"><span>Livraison</span><span>5–30 min</span></div>
+        <div class="row"><span>Dernière vérif.</span><span>il y a 3 min</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rh-menu-foot"><span>ACCÉDER · CONNECTER · RÉVOLUTIONNER</span><span>FIELD STATION 01</span></div>
+</div>
+<div class="rh-overlay" data-palette role="dialog" aria-modal="true" aria-label="Palette de commandes"><div class="rh-palette"><div class="rh-palette-input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input type="text" placeholder="Rechercher un dossier ou une action…" aria-label="Recherche"></div><div class="rh-palette-list" role="listbox"></div><div class="rh-palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>enter</kbd> ouvrir</span><span><kbd>esc</kbd> fermer</span></div></div></div>
+<div class="rh-overlay" data-quickview role="dialog" aria-modal="true" aria-labelledby="rh-qv-title"><div class="rh-qv" data-qv-content></div></div>
+<div class="rh-overlay" data-submit role="dialog" aria-modal="true" aria-labelledby="rh-submit-title"><div class="rh-submit">
+  <div class="rh-submit-head"><div><h3 id="rh-submit-title">Partager une découverte</h3><span class="tech">// signal communautaire</span></div><button class="rh-icon-btn" data-submit-close type="button" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form data-submit-form novalidate>
+    <div class="rh-field"><label for="d-name">Nom du service</label><input id="d-name" name="d-name" class="rh-input" type="text" placeholder="Ex. FreeTube" required></div>
+    <div class="rh-field"><label for="d-type">Type</label><select id="d-type" name="d-type" class="rh-input"><option>Plateforme gratuite</option><option>Alternative</option></select></div>
+    <div class="rh-field"><label for="d-url">Lien officiel</label><input id="d-url" name="d-url" class="rh-input" type="text" inputmode="url" placeholder="https://exemple.com" required></div>
+    <div class="rh-field"><label for="d-desc">Description courte</label><textarea id="d-desc" name="d-desc" class="rh-input" placeholder="À quoi ça sert, ce que ça remplace…"></textarea></div>
+    <div class="rh-field"><label for="d-author">Ton pseudo d’opérateur</label><input id="d-author" name="d-author" class="rh-input" type="text" placeholder="Opérateur"></div>
+    <p data-submit-err aria-live="polite"></p>
+    <button class="rh-btn rh-btn-primary rh-magnetic" data-magnetic="0.2" type="submit">Soumettre pour vérification</button>
+    <p class="rh-submit-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Vérifiée par un modérateur avant publication · attribution à ton pseudo.</p>
+  </form>
+</div></div>
+<div id="rh-yt" class="rh-yt" aria-hidden="true"></div>
+<script>
+window.RH_CATALOG = { products: [{"slug":"netflix-profile","name":"Netflix","variant":"Profil privé","brand":"Netflix","category":"streaming","clearance":"SEMI-PRIVÉ","dossier":"RH-001","tagline":"Profil dédié 4K Ultra HD, multi-écrans.","features":["4K Ultra HD","Multi-écrans","Profils"],"access":"Profil privé dédié","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.99,"platforms":["Web","TV","Mobile"],"requirements":"Appareil compatible Netflix","limitations":"Un foyer par profil. Pas de changement de mot de passe.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/netflix-profile.webp"},{"slug":"disney-plus","name":"Disney+","variant":"Accès privé","brand":"Disney","category":"streaming","clearance":"SEMI-PRIVÉ","dossier":"RH-002","tagline":"Disney, Pixar, Marvel, Star Wars — 4K UHD.","features":["4K UHD","GroupWatch","Multi-écrans"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.99,"platforms":["Web","TV","Mobile"],"requirements":"Compte Disney+ compatible","limitations":"GroupWatch selon disponibilité.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/disney-plus.webp"},{"slug":"max-tnt-sports","name":"Max UK + TNT Sports","variant":"Profil","brand":"Max","category":"streaming","clearance":"SEMI-PRIVÉ","dossier":"RH-003","tagline":"Films, séries et sport en direct — Full HD/4K.","features":["Films & Séries","Sport en direct","Full HD/4K"],"access":"Profil privé dédié","duration":"1 mois","delivery":"Livraison 5–30 min","price":5.99,"platforms":["Web","TV","Mobile"],"requirements":"Compte Max compatible","limitations":"Événements sportifs soumis aux droits régionaux.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/max-tnt-sports.webp"},{"slug":"paramount-showtime","name":"Paramount+ with Showtime","variant":"USA","brand":"Paramount","category":"streaming","clearance":"PRIVÉ","dossier":"RH-004","tagline":"Films, séries, shows et live TV — Full HD/4K.","features":["Films & Séries","Showtime inclus","Full HD/4K"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.49,"oldPrice":6.99,"platforms":["Web","TV","Mobile"],"requirements":"Compte Paramount+ compatible","limitations":"Catalogue région États-Unis.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/paramount-showtime.webp"},{"slug":"apple-tv-plus","name":"Apple TV+","variant":"Accès privé","brand":"Apple","category":"streaming","clearance":"PRIVÉ","dossier":"RH-005","tagline":"Apple Originals en 4K HDR, multi-appareils.","features":["Apple Originals","4K HDR","Multi-appareils"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":2.99,"oldPrice":4.99,"platforms":["Web","TV","Mobile"],"requirements":"Identifiant Apple compatible","limitations":"Streaming personnel, usage non commercial.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/apple-tv-plus.webp"},{"slug":"crunchyroll","name":"Crunchyroll","variant":"Mega Fan","brand":"Crunchyroll","category":"streaming","clearance":"PRIVÉ","dossier":"RH-006","tagline":"Anime en HD, simulcasts, multi-écrans.","features":["Anime HD","Simulcasts","Multi-écrans"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.49,"oldPrice":4.99,"platforms":["Web","Mobile","TV"],"requirements":"Compte Crunchyroll","limitations":"Simulcasts selon calendrier des studios.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/crunchyroll.webp"},{"slug":"directv-stream","name":"DirecTV Stream","variant":"Accès privé","brand":"DirecTV","category":"streaming","clearance":"PRIVÉ","dossier":"RH-007","tagline":"Chaînes en direct, Cloud DVR, multi-écrans.","features":["Chaînes live","Cloud DVR","Multi-écrans"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 15–60 min","price":6.99,"platforms":["Web","TV"],"requirements":"Compte compatible","limitations":"Chaînes soumises aux droits régionaux.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/directv-stream.webp"},{"slug":"discovery-plus","name":"discovery+","variant":"Accès privé","brand":"Discovery","category":"streaming","clearance":"PRIVÉ","dossier":"RH-008","tagline":"Docs exclusifs en 4K UHD, tous vos écrans.","features":["Docs exclusifs","4K UHD","Tous écrans"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":2.99,"platforms":["Web","TV","Mobile"],"requirements":"Compte discovery+","limitations":"Catalogue variable selon région.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/discovery-plus.webp"},{"slug":"starz","name":"Starz","variant":"Accès privé","brand":"Starz","category":"streaming","clearance":"PRIVÉ","dossier":"RH-009","tagline":"Cinéma et séries en HD/Full HD, multi-appareils.","features":["Cinéma & séries","HD/Full HD","Multi-appareils"],"access":"Accès privé sécurisé","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.49,"platforms":["Web","TV","Mobile"],"requirements":"Compte Starz","limitations":"Usage personnel.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/starz.webp"},{"slug":"slingtv","name":"SlingTV","variant":"Accès privé","brand":"Sling","category":"streaming","clearance":"PRIVÉ","dossier":"RH-010","tagline":"Chaînes à la carte, flexible et économique.","features":["Chaînes à la carte","HD/Full HD","Cloud DVR"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 15–60 min","price":5.49,"platforms":["Web","TV","Mobile"],"requirements":"Compte Sling","limitations":"Bouquets soumis à disponibilité.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/slingtv.webp"},{"slug":"espn-plus","name":"ESPN+","variant":"Accès privé","brand":"ESPN","category":"sport","clearance":"SEMI-PRIVÉ","dossier":"RH-011","tagline":"Sports en direct, exclusivités, multi-appareils.","features":["Sport live","Exclusivités","Multi-appareils"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.49,"platforms":["Web","Mobile","TV"],"requirements":"Compte ESPN","limitations":"Événements soumis aux droits régionaux.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/espn-plus.webp"},{"slug":"f1tv-profile","name":"F1 TV","variant":"Profil Pro","brand":"Formula 1","category":"sport","clearance":"SEMI-PRIVÉ","dossier":"RH-012","tagline":"Courses en direct, caméras embarquées, replays.","features":["Courses live","Caméras embarquées","Replays"],"access":"Profil privé dédié","duration":"1 mois","delivery":"Livraison 5–30 min","price":5.99,"platforms":["Web","Mobile","TV"],"requirements":"Compte F1 TV Pro","limitations":"Direct soumis aux restrictions géographiques.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/f1tv-profile.webp"},{"slug":"ufc-fight-pass","name":"UFC Fight Pass","variant":"Accès complet","brand":"UFC","category":"sport","clearance":"COMPLET","dossier":"RH-013","tagline":"Tous les combats en direct & replay, jusqu'à 4K.","features":["Combats live","Jusqu’à 4K","Replay"],"access":"Accès privé complet","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.99,"platforms":["Web","Mobile","TV"],"requirements":"Compte UFC Fight Pass","limitations":"Certains directs en PPV non inclus.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/ufc-fight-pass.webp"},{"slug":"spotify-premium","name":"Spotify","variant":"Premium","brand":"Spotify","category":"musique","clearance":"PRIVÉ","dossier":"RH-014","tagline":"Musique sans pub, hors-ligne, qualité élevée.","features":["Sans pub","Hors-ligne","Qualité élevée"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.49,"platforms":["Web","Mobile","Desktop"],"requirements":"Compte Spotify","limitations":"Un utilisateur par accès.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/spotify-premium.webp"},{"slug":"youtube-premium-music","name":"YouTube Premium + Music","variant":"","brand":"YouTube","category":"musique","clearance":"PRIVÉ","dossier":"RH-015","tagline":"Sans pub, arrière-plan et YouTube Music inclus.","features":["Sans pub","Arrière-plan","Music inclus"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.99,"platforms":["Web","Mobile","TV"],"requirements":"Compte Google","limitations":"Usage personnel.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/youtube-premium-music.webp"},{"slug":"youtube-music","name":"YouTube Music","variant":"Only","brand":"YouTube","category":"musique","clearance":"PRIVÉ","dossier":"RH-016","tagline":"Musique sans pub, hors-ligne, arrière-plan.","features":["Sans pub","Hors-ligne","Arrière-plan"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":2.99,"platforms":["Web","Mobile"],"requirements":"Compte Google","limitations":"Audio uniquement.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/youtube-music.webp"},{"slug":"deezer-premium","name":"Deezer","variant":"Premium","brand":"Deezer","category":"musique","clearance":"PRIVÉ","dossier":"RH-017","tagline":"Sans pub, téléchargements illimités, HiFi.","features":["Sans pub","Téléch. illimités","HiFi"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.49,"oldPrice":4.99,"platforms":["Web","Mobile","Desktop"],"requirements":"Compte Deezer","limitations":"Un utilisateur par accès.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/deezer-premium.webp"},{"slug":"tidal-hifi","name":"Tidal","variant":"Hi-Fi","brand":"Tidal","category":"musique","clearance":"PRIVÉ","dossier":"RH-018","tagline":"Son haute fidélité, masters, expérience premium.","features":["Hi-Fi / Master","Qualité audio","Support dédié"],"access":"Accès privé dédié","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.99,"platforms":["Web","Mobile","Desktop"],"requirements":"Compte Tidal","limitations":"Qualité master selon catalogue.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/tidal-hifi.webp"},{"slug":"brain-fm","name":"Brain.FM","variant":"Focus","brand":"Brain.FM","category":"musique","clearance":"PRIVÉ","dossier":"RH-019","tagline":"Musique pour la concentration, hors-ligne.","features":["Focus","Science du son","Hors-ligne"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.99,"platforms":["Web","Mobile"],"requirements":"Compte Brain.FM","limitations":"Usage personnel.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/brain-fm.webp"},{"slug":"discord-nitro","name":"Discord Nitro","variant":"","brand":"Discord","category":"social","clearance":"PRIVÉ","dossier":"RH-020","tagline":"Boosts, emojis, upload HD et perks complets.","features":["Boosts","Upload HD","Emojis"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 5–30 min","price":3.49,"platforms":["Web","Mobile","Desktop"],"requirements":"Compte Discord","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/discord-nitro.webp"},{"slug":"snapchat-plus","name":"Snapchat+","variant":"","brand":"Snapchat","category":"social","clearance":"PRIVÉ","dossier":"RH-021","tagline":"Fonctions exclusives et badges premium.","features":["Fonctions exclu.","Badges","Priorité"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 5–30 min","price":2.99,"platforms":["Mobile"],"requirements":"Compte Snapchat","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/snapchat-plus.webp"},{"slug":"tinder-gold","name":"Tinder Gold","variant":"","brand":"Tinder","category":"social","clearance":"PRIVÉ","dossier":"RH-022","tagline":"Likes illimités, Boosts et qui vous a liké.","features":["Likes illimités","Boosts","Qui vous a liké"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 15–60 min","price":5.99,"oldPrice":8.99,"platforms":["Mobile"],"requirements":"Compte Tinder","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/tinder-gold.webp"},{"slug":"tinder-platinum","name":"Tinder Platinum","variant":"","brand":"Tinder","category":"social","clearance":"PRIVÉ","dossier":"RH-023","tagline":"Messages avant match, priorité des likes.","features":["Messages avant match","Priorité likes","Contrôle profil"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 15–60 min","price":7.99,"platforms":["Mobile"],"requirements":"Compte Tinder","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/tinder-platinum.webp"},{"slug":"badoo","name":"Badoo","variant":"Premium","brand":"Badoo","category":"social","clearance":"PRIVÉ","dossier":"RH-024","tagline":"Compte privé sécurisé, multi-appareils.","features":["Compte sécurisé","Multi-appareils","Support 7/7"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 15–60 min","price":4.49,"platforms":["Mobile","Web"],"requirements":"Compte Badoo","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/badoo.webp"},{"slug":"zoom","name":"Zoom","variant":"Pro","brand":"Zoom","category":"social","clearance":"PRIVÉ","dossier":"RH-025","tagline":"Réunions sans limite de durée, cloud.","features":["Sans limite durée","Cloud","Multi-appareils"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 15–60 min","price":6.99,"platforms":["Web","Desktop","Mobile"],"requirements":"Compte Zoom","limitations":"Capacité selon plan.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/zoom.webp"},{"slug":"playstation-plus","name":"PlayStation Plus","variant":"","brand":"Sony","category":"gaming","clearance":"PRIVÉ","dossier":"RH-026","tagline":"Jeux mensuels, multijoueur en ligne, cloud.","features":["Jeux mensuels","Multi en ligne","Cloud"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 15–60 min","price":5.99,"platforms":["PS5","PS4"],"requirements":"Compte PlayStation Network","limitations":"Selon niveau d'abonnement.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/playstation-plus.webp"},{"slug":"nintendo-switch-online","name":"Nintendo Switch Online","variant":"+ Expansion Pack","brand":"Nintendo","category":"gaming","clearance":"PRIVÉ","dossier":"RH-027","tagline":"Jeu en ligne, classiques et Expansion Pack.","features":["Jeu en ligne","Classiques","Expansion Pack"],"access":"Activation sur votre compte","duration":"1 mois","delivery":"Livraison 15–60 min","price":3.49,"oldPrice":4.99,"platforms":["Switch"],"requirements":"Compte Nintendo","limitations":"Un compte par activation.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/nintendo-switch-online.webp"},{"slug":"steam-games","name":"Steam","variant":"Jeux sélectionnés","brand":"Steam","category":"gaming","clearance":"SEMI-PRIVÉ","dossier":"RH-028","tagline":"Clés et accès pour une sélection de jeux PC.","features":["Clé officielle","PC","Région précisée"],"access":"Clé d'activation","duration":"Permanent","delivery":"Livraison 5–30 min","price":9.99,"platforms":["PC"],"requirements":"Compte Steam","limitations":"Titre et région précisés sur la fiche.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/steam-games.webp"},{"slug":"wemod","name":"WeMod","variant":"Pro","brand":"WeMod","category":"gaming","clearance":"SEMI-PRIVÉ","dossier":"RH-029","tagline":"Options solo pour vos jeux PC, mises à jour.","features":["Options solo","Mises à jour","PC"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 5–30 min","price":4.99,"platforms":["PC"],"requirements":"Application WeMod","limitations":"Solo uniquement, pas de multijoueur.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/wemod.webp"},{"slug":"geoguessr","name":"GeoGuessr","variant":"Pro","brand":"GeoGuessr","category":"gaming","clearance":"PRIVÉ","dossier":"RH-030","tagline":"Toutes les cartes et modes de jeu débloqués.","features":["Toutes cartes","Tous modes","Web"],"access":"Accès privé géré","duration":"1 mois","delivery":"Livraison 15–60 min","price":3.99,"platforms":["Web"],"requirements":"Compte GeoGuessr","limitations":"Usage personnel.","warranty":"Garantie remplacement pendant toute la durée","support":"Support humain 7j/7, réponse < 2 h","image":"../web/public/products/geoguessr.webp"}] };
+</script>
+<script>/* ============================================================
+   RevolutionHub — micro-interactions "field station"
+   Framework-agnostic. Utilisé par l'app Next (client) et le preview.
+   Jamais bloquant · jamais de son auto · reduced-motion + mobile respectés.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const RM = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TOUCH = () => window.matchMedia('(hover: none)').matches;
+  const LOW_POWER = () =>
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4);
+
+  let inited = false;
+
+  function init(root) {
+    if (inited) return;
+    inited = true;
+    root = root || document;
+
+    if ((TOUCH() && LOW_POWER()) || (window.innerWidth < 560 && LOW_POWER())) {
+      document.body.setAttribute('data-lite', 'true');
+    }
+    document.body.classList.add('rh-js');
+    const lite = !!document.body.getAttribute('data-lite');
+
+    initLoader(root);
+    if (!RM()) {
+      initPointerBackdrop(root);
+      if (!lite) { initGL(root); initNetwork(root); }
+      initParallaxScroll(root);
+      if (!TOUCH()) { initTilt(root); initMagnetic(root); }
+    }
+    initReveal(root);
+    initDecrypt(root);
+    initCategoryLight(root);
+    initSearch(root);
+    initPalette(root);
+    initQuickView(root);
+    initCart(root);
+    initSound(root);
+    initToaster();
+    initHoverSfx(root);
+    initClickSfx();
+    initFocusTrap(root);
+    initMenu(root);
+    initPageTransition(root);
+    initSubmit(root);
+    initMyShares();
+    initCartRemove(root);
+  }
+
+  /* ---------- Scroll-reveal + stagger ---------- */
+  function initReveal(root) {
+    const targets = [];
+    const seen = new Set();
+    root.querySelectorAll('.rh-hero-inner, .rh-section, .rh-pagehead, .rh-product, .rh-account, .rh-cart, .rh-checkout, .rh-legal').forEach((sec) => {
+      const container = sec.matches('.rh-hero-inner') ? sec : (sec.querySelector(':scope > .rh-container') || sec);
+      const kids = Array.from(container.children);
+      const list = kids.length ? kids : [sec];
+      list.forEach((el) => {
+        if (seen.has(el)) return; seen.add(el);
+        el.setAttribute('data-reveal', ''); targets.push(el);
+      });
+    });
+    if (RM() || !('IntersectionObserver' in window)) { targets.forEach((t) => t.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const group = e.target.parentElement ? Array.from(e.target.parentElement.children).filter((c) => c.hasAttribute('data-reveal')) : [e.target];
+          const i = Math.max(0, group.indexOf(e.target));
+          e.target.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach((t) => io.observe(t));
+  }
+
+  /* ---------- Décryptage de titre (effet terminal) ---------- */
+  function initDecrypt(root) {
+    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#><*';
+    const els = root.querySelectorAll('[data-decrypt], .rh-hero h1, .rh-section-head h2, .rh-pagehead h1');
+    els.forEach((el) => {
+      if (el.dataset.rhDec) return; el.dataset.rhDec = '1';
+      if (RM()) return;
+      // On ne décrypte que du texte simple : préserve les titres à balises (dégradé, etc.)
+      if (el.children.length > 0) return;
+      const final = el.textContent;
+      const run = () => {
+        let frame = 0; const total = Math.min(final.length, 40);
+        const id = setInterval(() => {
+          let out = '';
+          for (let i = 0; i < final.length; i++) {
+            if (final[i] === ' ' || i < frame) out += final[i];
+            else out += `<span class="rh-decrypt-c">${GLYPHS[(Math.random() * GLYPHS.length) | 0]}</span>`;
+          }
+          el.innerHTML = out;
+          frame += Math.max(1, Math.round(final.length / 26));
+          if (frame > final.length) { clearInterval(id); el.textContent = final; }
+        }, 28);
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { run(); io.unobserve(e.target); } }), { threshold: 0.4 });
+        io.observe(el);
+      } else run();
+    });
+  }
+
+  /* ---------- Parallaxe multi-couches au scroll ---------- */
+  function initParallaxScroll(root) {
+    const bd = root.querySelector('.rh-backdrop');
+    const grid = root.querySelector('.rh-grid-layer');
+    if (!bd && !grid) return;
+    let raf = null;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const y = window.scrollY || 0;
+        if (grid) grid.style.setProperty('--sy', Math.max(y * -0.06, -80) + 'px');
+        if (bd) bd.style.transform = `translateY(${Math.min(y * 0.02, 40)}px)`;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Piège de focus dans les modales ouvertes ---------- */
+  function initFocusTrap(root) {
+    const SEL = 'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])';
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const overlay = root.querySelector('.rh-overlay.open, .rh-menu.open');
+      if (!overlay) return;
+      const f = Array.from(overlay.querySelectorAll(SEL)).filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!overlay.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ---------- Loader cinématique OPERATOR ---------- */
+  function initLoader(root) {
+    const el = root.querySelector('.rh-loader');
+    if (!el) return;
+    if (RM() || sessionStorage.getItem('rh-booted')) { el.remove(); return; }
+
+    const lines = el.querySelectorAll('.rh-loader-log div');
+    const bar = el.querySelector('.rh-loader-bar i');
+    const pctEl = el.querySelector('.pct');
+    const DUR = 2200;
+    lines.forEach((l, i) => setTimeout(() => { l.style.transition = 'opacity 180ms'; l.style.opacity = '1'; }, 220 + i * 260));
+
+    const start = performance.now();
+    let raf;
+    function tick(now) {
+      const t = Math.min((now - start) / DUR, 1);
+      const eased = t < 1 ? 1 - Math.pow(1 - t, 2) : 1;
+      const pct = Math.round(eased * 100);
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = String(pct).padStart(3, '0') + '%';
+      if (t < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 260);
+    }
+    function finish() {
+      if (el.classList.contains('done')) return;
+      el.classList.add('reveal');
+      setTimeout(() => {
+        el.classList.add('done');
+        sessionStorage.setItem('rh-booted', '1');
+        setTimeout(() => el.remove(), 520);
+      }, 120);
+    }
+    function skip() { cancelAnimationFrame(raf); if (bar) bar.style.width = '100%'; if (pctEl) pctEl.textContent = '100%'; finish(); }
+    raf = requestAnimationFrame(tick);
+    const btn = el.querySelector('.rh-loader-skip button');
+    if (btn) btn.addEventListener('click', skip);
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { skip(); document.removeEventListener('keydown', esc); }
+    });
+  }
+
+  /* ---------- Fond réactif + parallaxe ---------- */
+  function initPointerBackdrop(root) {
+    const bd = root.querySelector('.rh-backdrop');
+    const grid = root.querySelector('.rh-grid-layer');
+    if (!bd && !grid) return;
+    let raf = null, tx = 28, ty = 8;
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth) * 100;
+      ty = (e.clientY / window.innerHeight) * 100;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        if (bd) { bd.style.setProperty('--px', tx + '%'); bd.style.setProperty('--py', ty + '%'); }
+        if (grid) { grid.style.setProperty('--gx', ((tx - 50) * -0.28) + 'px'); grid.style.setProperty('--gy', ((ty - 50) * -0.28) + 'px'); }
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- Réseau de connexions ---------- */
+  function initNetwork(root) {
+    const canvas = root.querySelector('canvas.rh-net');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, dpr, nodes = [], mouse = { x: -999, y: -999 }, running = true, raf;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(Math.round((w * h) / 24000), 70);
+      nodes = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.26 }));
+    }
+    function step() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+        const dx = n.x - mouse.x, dy = n.y - mouse.y;
+        if (dx * dx + dy * dy < 15000) { n.x += dx * 0.007; n.y += dy * 0.007; }
+      }
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 16000) { const o = 1 - d2 / 16000; ctx.strokeStyle = 'rgba(0,224,255,' + (o * 0.3).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+      }
+      for (const n of nodes) { ctx.fillStyle = 'rgba(130,205,255,0.55)'; ctx.beginPath(); ctx.arc(n.x, n.y, 1.4, 0, Math.PI * 2); ctx.fill(); }
+      raf = requestAnimationFrame(step);
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) step(); });
+    resize(); step();
+  }
+
+  /* ---------- Tilt ---------- */
+  function initTilt(root) {
+    root.querySelectorAll('[data-tilt]').forEach((el) => {
+      const max = parseFloat(el.getAttribute('data-tilt')) || 6;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.transform = `perspective(760px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg) translateY(-4px)`;
+        el.style.setProperty('--lx', px * 100 + '%'); el.style.setProperty('--ly', py * 100 + '%');
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  function initMagnetic(root) {
+    root.querySelectorAll('.rh-magnetic').forEach((el) => {
+      const strength = parseFloat(el.getAttribute('data-magnetic')) || 0.3;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * strength) + 'px');
+        el.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * strength) + 'px');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
+    });
+  }
+
+  function initCategoryLight(root) {
+    root.querySelectorAll('.rh-cat').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--lx', ((e.clientX - r.left) / r.width) * 100 + '%');
+        el.style.setProperty('--ly', ((e.clientY - r.top) / r.height) * 100 + '%');
+      });
+    });
+  }
+
+  /* ---------- Recherche ---------- */
+  function getCatalog() { return (window.RH_CATALOG && window.RH_CATALOG.products) || []; }
+  function initSearch(root) {
+    const wrap = root.querySelector('[data-search]');
+    if (!wrap) return;
+    const shell = wrap.querySelector('.rh-search-shell');
+    const input = wrap.querySelector('input');
+    const list = wrap.querySelector('.rh-suggests');
+    let active = -1, results = [];
+    function render(q) {
+      const products = getCatalog();
+      results = !q ? products.slice(0, 6)
+        : products.filter((p) => (p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.tagline).toLowerCase().includes(q.toLowerCase())).slice(0, 7);
+      list.innerHTML = results.map((p, i) =>
+        `<a class="rh-suggest${i === active ? ' active' : ''}" href="/product/${p.slug}" data-i="${i}">
+           <img src="${p.image}" alt="" width="34" height="34">
+           <span>${p.name}${p.variant ? ' · ' + p.variant : ''}</span>
+           <span class="tag">${p.category}</span></a>`).join('') ||
+        `<div class="rh-suggest" style="color:var(--text-dim)">Aucun signal. Ouvrez le shop pour tout voir.</div>`;
+    }
+    input.addEventListener('input', () => { if (!RM()) { shell.classList.remove('scanning'); void shell.offsetWidth; shell.classList.add('scanning'); } active = -1; render(input.value.trim()); wrap.classList.add('open'); });
+    input.addEventListener('focus', () => { render(input.value.trim()); wrap.classList.add('open'); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, results.length - 1); render(input.value.trim()); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(input.value.trim()); }
+      else if (e.key === 'Enter') { const t = results[active] || results[0]; if (t) { toast('Ouverture · ' + t.name, 'Démo — fiche produit'); wrap.classList.remove('open'); } }
+      else if (e.key === 'Escape') { wrap.classList.remove('open'); input.blur(); }
+    });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
+    root.querySelectorAll('[data-chip]').forEach((c) => c.addEventListener('click', () => { input.value = c.getAttribute('data-chip'); input.focus(); input.dispatchEvent(new Event('input')); }));
+  }
+
+  /* ---------- Command palette ---------- */
+  function initPalette(root) {
+    const overlay = root.querySelector('[data-palette]');
+    if (!overlay) return;
+    const input = overlay.querySelector('input');
+    const listEl = overlay.querySelector('.rh-palette-list');
+    let active = 0, items = [];
+    const commands = [
+      { group: 'Terminal', label: 'Ouvrir le shop', tag: 'nav', run: () => go('#popular') },
+      { group: 'Terminal', label: 'Discovery Hub', tag: 'nav', run: () => go('#discovery') },
+      { group: 'Terminal', label: 'Offres du moment', tag: 'nav', run: () => go('#offers') },
+      { group: 'Terminal', label: 'Comment ça marche', tag: 'nav', run: () => go('#how') },
+    ];
+    function build(q) {
+      const prod = getCatalog().filter((p) => !q || (p.name + p.brand + p.category).toLowerCase().includes(q.toLowerCase())).slice(0, 6)
+        .map((p) => ({ group: 'Dossiers', label: p.name + (p.variant ? ' · ' + p.variant : ''), tag: p.dossier || p.category, run: () => { openQuickView(p.slug); } }));
+      const cmds = commands.filter((c) => !q || c.label.toLowerCase().includes(q.toLowerCase()));
+      items = [...cmds, ...prod];
+      let html = '', last = '';
+      items.forEach((it, i) => { if (it.group !== last) { html += `<div class="rh-palette-group">${it.group}</div>`; last = it.group; } html += `<div class="rh-palette-item${i === active ? ' active' : ''}" data-i="${i}"><span>${it.label}</span><span class="tag">${it.tag}</span></div>`; });
+      listEl.innerHTML = html || `<div class="rh-palette-group">Aucun résultat</div>`;
+      listEl.querySelectorAll('.rh-palette-item').forEach((el) => el.addEventListener('click', () => runItem(+el.getAttribute('data-i'))));
+    }
+    function open() { overlay.classList.add('open'); active = 0; input.value = ''; build(''); sfx('open'); setTimeout(() => input.focus(), 30); }
+    function close() { overlay.classList.remove('open'); }
+    function runItem(i) { const it = items[i]; if (it) { close(); it.run(); } }
+    function go(sel) { close(); const t = document.querySelector(sel); if (t) t.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth' }); }
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('open') ? close() : open(); }
+      else if (overlay.classList.contains('open')) {
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); build(input.value); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); build(input.value); }
+        else if (e.key === 'Enter') { e.preventDefault(); runItem(active); }
+      }
+    });
+    input.addEventListener('input', () => { active = 0; build(input.value.trim()); });
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    root.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+    window.RH_openPalette = open;
+  }
+
+  /* ---------- Quick view (dossier) ---------- */
+  let openQuickView = function () {};
+  function initQuickView(root) {
+    const overlay = root.querySelector('[data-quickview]');
+    if (!overlay) return;
+    const body = overlay.querySelector('[data-qv-content]');
+    let lastFocus = null;
+    function find(slug) { return getCatalog().find((p) => p.slug === slug); }
+    function open(slug) {
+      const p = find(slug); if (!p) return;
+      lastFocus = document.activeElement;
+      const price = `<span class="now">${euro(p.price)}</span>${p.oldPrice ? `<span class="was">${euro(p.oldPrice)}</span>` : ''}<span class="per">/ ${p.duration.toLowerCase()}</span>`;
+      const feats = (p.features || []).map((f) => `<span class="rh-feat">${f}</span>`).join('');
+      body.innerHTML = `
+        <button class="rh-icon-btn rh-qv-close" data-qv-close aria-label="Fermer">✕</button>
+        <div class="rh-qv-grid">
+          <div class="rh-qv-media" data-accent="${accentOf(p.category)}">
+            <img src="${p.image}" alt="${p.name}"><div class="rh-card-scrim"></div>
+            <div class="rh-card-top"><span class="rh-card-dossier">${p.dossier || ''}</span><span class="rh-clear">◈ ${p.clearance || 'PRIVÉ'}</span></div>
+          </div>
+          <div class="rh-qv-body" data-accent="${accentOf(p.category)}">
+            <div class="rh-card-cat">${p.category} · dossier ${p.dossier || ''}</div>
+            <h3 id="rh-qv-title">${p.name}${p.variant ? ' · ' + p.variant : ''}</h3>
+            <p class="rh-qv-tag">${p.tagline}</p>
+            <div class="rh-qv-price">${price}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${feats}</div>
+            <div class="rh-qv-specs">
+              <div class="rh-qv-spec"><div class="k">Nature de l'accès</div><div class="v">${p.access}</div></div>
+              <div class="rh-qv-spec"><div class="k">Durée</div><div class="v">${p.duration}</div></div>
+              <div class="rh-qv-spec"><div class="k">Livraison</div><div class="v">${p.delivery}</div></div>
+              <div class="rh-qv-spec"><div class="k">Compatibilité</div><div class="v">${p.platforms.join(' · ')}</div></div>
+              <div class="rh-qv-spec"><div class="k">Garantie</div><div class="v">${p.warranty}</div></div>
+              <div class="rh-qv-spec"><div class="k">Support</div><div class="v">${p.support}</div></div>
+            </div>
+            <p class="rh-qv-restr"><strong>Restrictions :</strong> ${p.limitations} Pré-requis : ${p.requirements}.</p>
+            <div class="rh-qv-actions">
+              <button class="rh-add rh-magnetic" data-magnetic="0.25" data-add="${p.slug}">Ajouter · ${euro(p.price)}</button>
+              <a class="rh-link" href="/product/${p.slug}">Dossier complet →</a>
+            </div>
+            <p class="rh-verified-line">✓ VÉRIFIÉ — données de démonstration</p>
+          </div>
+        </div>`;
+      overlay.classList.add('open'); sfx('open');
+      body.querySelector('[data-qv-close]').addEventListener('click', close);
+      body.querySelector('[data-add]').addEventListener('click', () => addToCart(p));
+      if (!RM() && !TOUCH()) initMagnetic(body);
+      setTimeout(() => body.querySelector('[data-qv-close]').focus(), 30);
+    }
+    function close() { overlay.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+    root.querySelectorAll('[data-qv]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b.getAttribute('data-qv')); }));
+    openQuickView = open;
+    window.RH_openQuickView = open;
+  }
+
+  /* ---------- Panier ---------- */
+  let cart = 0;
+  function initCart(root) {
+    root.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault(); const p = getCatalog().find((x) => x.slug === b.getAttribute('data-add')); if (p) addToCart(p);
+    }));
+  }
+  function addToCart(p) {
+    cart++;
+    const c = document.querySelector('[data-cart-count]');
+    if (c) { c.textContent = cart; c.style.transform = 'scale(1.5)'; setTimeout(() => (c.style.transform = ''), 180); }
+    sfx('add');
+    toast('Ajouté · ' + p.name, euro(p.price) + ' / ' + p.duration.toLowerCase());
+  }
+
+  /* ---------- Son : SFX toujours actifs · MUSIQUE via le bouton ---------- */
+  // Les effets d'interface (hover/clic/ajout) sont toujours actifs (après le
+  // premier geste utilisateur, requis par le navigateur). Le bouton son ne
+  // contrôle QUE la musique d'ambiance, qui n'est jamais lancée automatiquement.
+  let musicOn = false, actx = null, master = null, sfxBus = null, ambient = null;
+  function ensureCtx() {
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      master = actx.createGain(); master.gain.value = 0.6; master.connect(actx.destination);
+      sfxBus = actx.createGain(); sfxBus.gain.value = 0.5; sfxBus.connect(actx.destination);
+    }
+    if (actx.state === 'suspended') actx.resume();
+  }
+  // Drone de synthèse (repli si le lecteur YouTube est indisponible)
+  function synthStart() {
+    ensureCtx();
+    if (ambient) return;
+    const g = actx.createGain(); g.gain.value = 0.0001; g.connect(master);
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.connect(g);
+    const o1 = actx.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 55;
+    const o2 = actx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 82.5;
+    o1.connect(lp); o2.connect(lp);
+    const lfo = actx.createOscillator(); lfo.frequency.value = 0.07;
+    const lfoG = actx.createGain(); lfoG.gain.value = 0.02; lfo.connect(lfoG); lfoG.connect(g.gain);
+    o1.start(); o2.start(); lfo.start();
+    g.gain.exponentialRampToValueAtTime(0.05, actx.currentTime + 1.5);
+    ambient = { g, o1, o2, lfo };
+  }
+  function synthStop() {
+    if (!ambient) return;
+    const { g, o1, o2, lfo } = ambient;
+    try { g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.4); setTimeout(() => { o1.stop(); o2.stop(); lfo.stop(); }, 450); } catch (e) {}
+    ambient = null;
+  }
+
+  // Musique d'ambiance via le lecteur officiel YouTube (déclenché au clic, jamais autoplay).
+  // NB prod : prévoir un fichier audio sous licence — un morceau YouTube en fond caché ne respecte pas les CGU.
+  const YT_ID = 'gOtNC1BbFaI';
+  let ytPlayer = null, ytReady = false, ytWanted = false;
+  function loadYTApi() {
+    return new Promise((resolve) => {
+      if (window.YT && window.YT.Player) { resolve(); return; }
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') { try { prev(); } catch (e) {} } resolve(); };
+      if (!document.getElementById('rh-yt-api')) {
+        const s = document.createElement('script'); s.id = 'rh-yt-api'; s.src = 'https://www.youtube.com/iframe_api';
+        s.onerror = () => resolve(); document.head.appendChild(s);
+      }
+    });
+  }
+  function musicPlay() {
+    ytWanted = true;
+    const host = document.getElementById('rh-yt');
+    if (!host) { synthStart(); return; }
+    loadYTApi().then(() => {
+      if (!window.YT || !window.YT.Player) { synthStart(); return; }
+      if (!ytPlayer) {
+        try {
+          ytPlayer = new window.YT.Player('rh-yt', {
+            videoId: YT_ID,
+            playerVars: { autoplay: 0, controls: 0, disablekb: 1, loop: 1, playlist: YT_ID, modestbranding: 1, playsinline: 1, rel: 0 },
+            events: {
+              onReady: (e) => { ytReady = true; try { e.target.setVolume(25); } catch (x) {} if (ytWanted) try { e.target.playVideo(); } catch (x) {} },
+              onStateChange: (e) => { if (window.YT && e.data === window.YT.PlayerState.ENDED) { try { e.target.seekTo(0); e.target.playVideo(); } catch (x) {} } },
+              onError: () => { synthStart(); },
+            },
+          });
+        } catch (err) { synthStart(); }
+      } else if (ytReady) { try { ytPlayer.setVolume(25); ytPlayer.playVideo(); } catch (e) {} }
+    });
+  }
+  function musicStop() {
+    ytWanted = false;
+    if (ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (e) {} }
+    synthStop();
+  }
+  function initSound(root) {
+    const pref = localStorage.getItem('rh-music');
+    musicOn = pref === null ? true : pref === 'on'; // pré-activée par défaut (démarre au 1er geste)
+    // Réveille l'AudioContext au premier geste (pour que les SFX fonctionnent)
+    const wake = () => {
+      ensureCtx();
+      if (musicOn) musicPlay(); // reprise d'une préférence, sur geste utilisateur (jamais autoplay au chargement)
+      window.removeEventListener('pointerdown', wake);
+      window.removeEventListener('keydown', wake);
+    };
+    window.addEventListener('pointerdown', wake, { once: true });
+    window.addEventListener('keydown', wake, { once: true });
+
+    const btn = root.querySelector('[data-sound]');
+    if (!btn) return;
+    const paint = () => {
+      btn.setAttribute('data-on', musicOn ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', musicOn);
+      btn.title = musicOn ? 'Musique d’ambiance activée' : 'Musique d’ambiance désactivée';
+      btn.setAttribute('aria-label', musicOn ? 'Couper la musique d’ambiance' : 'Activer la musique d’ambiance');
+    };
+    paint();
+    btn.addEventListener('click', () => {
+      musicOn = !musicOn; localStorage.setItem('rh-music', musicOn ? 'on' : 'off'); paint();
+      if (musicOn) { musicPlay(); sfx('open'); } else { musicStop(); sfx('deny'); }
+    });
+  }
+  function sfx(kind) {
+    if (!actx || !sfxBus) return; // dispo dès le premier geste utilisateur
+    try {
+      const o = actx.createOscillator(), g = actx.createGain();
+      const map = { hover: [880, 0.02, 0.08, 'sine'], click: [1180, 0.045, 0.05, 'square'], add: [660, 0.06, 0.2, 'triangle'], open: [520, 0.05, 0.16, 'triangle'], deny: [200, 0.05, 0.2, 'sawtooth'] };
+      const [f, vol, dur, type] = map[kind] || map.open;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(vol, actx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(sfxBus); o.start(); o.stop(actx.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+  function initHoverSfx(root) {
+    let last = 0;
+    const onEnter = () => { const now = Date.now(); if (now - last > 90) { last = now; sfx('hover'); } };
+    root.querySelectorAll('.rh-card, .rh-cat, .rh-btn, .rh-add, .rh-chip, .rh-eye, .rh-filter, .rh-channel').forEach((el) => el.addEventListener('pointerenter', onEnter));
+  }
+  function initClickSfx() {
+    const SEL = 'a,button,summary,[role="button"],.rh-radio,.rh-chip,.rh-filter,.rh-menu-sector,.rh-signal-link';
+    let last = 0;
+    document.addEventListener('pointerdown', (e) => {
+      const t = e.target.closest && e.target.closest(SEL);
+      if (!t) return;
+      const now = Date.now(); if (now - last < 40) return; last = now;
+      sfx('click');
+    }, { passive: true });
+  }
+
+  /* ---------- Toasts ---------- */
+  function initToaster() { if (document.querySelector('.rh-toasts')) return; const t = document.createElement('div'); t.className = 'rh-toasts'; t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+  function toast(title, sub) {
+    const wrap = document.querySelector('.rh-toasts'); if (!wrap) return;
+    const el = document.createElement('div'); el.className = 'rh-toast';
+    el.innerHTML = `<span class="ico">✓</span><div><div>${title}</div><div class="mono">${sub || ''}</div></div>`;
+    wrap.appendChild(el);
+    setTimeout(() => { el.style.transition = 'opacity 300ms, transform 300ms'; el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; setTimeout(() => el.remove(), 320); }, 2600);
+  }
+
+  function euro(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function accentOf(cat) { return ({ streaming: 'cyan', sport: 'blue', musique: 'violet', social: 'magenta', gaming: 'indigo' })[cat] || 'cyan'; }
+
+  /* ---------- Menu plein écran immersif ---------- */
+  function initMenu(root) {
+    const menu = root.querySelector('[data-menu]');
+    if (!menu) return;
+    let lastFocus = null;
+    const open = () => {
+      lastFocus = document.activeElement;
+      menu.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      sfx('open');
+      const first = menu.querySelector('a,button');
+      if (first) setTimeout(() => first.focus(), 40);
+    };
+    const close = () => {
+      menu.classList.remove('open');
+      document.documentElement.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+    root.querySelectorAll('[data-open-menu]').forEach((b) => b.addEventListener('click', open));
+    menu.querySelectorAll('[data-close-menu]').forEach((b) => b.addEventListener('click', close));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { document.documentElement.style.overflow = ''; }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) close(); });
+    window.RH_openMenu = open;
+  }
+
+  /* ---------- Transition wipe entre pages ---------- */
+  function initPageTransition(root) {
+    const el = root.querySelector('[data-transition]');
+    if (!el) return;
+    // Arrivée : si on vient d'une navigation animée, on dévoile
+    if (!RM() && sessionStorage.getItem('rh-nav')) {
+      sessionStorage.removeItem('rh-nav');
+      el.style.transition = 'none'; el.classList.add('cover');
+      void el.offsetWidth;
+      el.style.transition = '';
+      requestAnimationFrame(() => {
+        el.classList.add('reveal');
+        setTimeout(() => { el.classList.remove('cover', 'reveal'); }, 480);
+      });
+    }
+    if (RM()) return;
+    const internal = (a) => {
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || a.target === '_blank' || a.hasAttribute('data-no-transition')) return false;
+      return href.startsWith('/') || href.endsWith('.html');
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (!internal(a)) return;
+      e.preventDefault();
+      sessionStorage.setItem('rh-nav', '1');
+      el.classList.add('cover');
+      sfx('open');
+      setTimeout(() => { window.location.href = a.href; }, 430);
+    });
+  }
+
+  /* ---------- Scène WebGL signature (repli auto si indispo) ---------- */
+  function initGL(root) {
+    const canvas = root.querySelector('canvas.rh-gl');
+    if (!canvas) return;
+    let gl;
+    try { gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    if (!gl) { canvas.remove(); return; }
+
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+    const fs = [
+      'precision mediump float;',
+      'uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;',
+      'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+      'return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}',
+      'float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<5;i++){v+=a*noise(p);p*=2.0;a*=0.5;}return v;}',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/u_res.xy;',
+      ' vec2 p=(gl_FragCoord.xy-0.5*u_res)/u_res.y;',
+      ' float t=u_time*0.04;',
+      ' float n=fbm(p*2.0+vec2(t,-t*0.6));',
+      ' float lines=sin(p.x*7.0+n*6.2831+t)*0.5+0.5;',
+      ' vec2 m=(u_mouse-0.5)*vec2(u_res.x/u_res.y,1.0);',
+      ' float d=length(p-m);',
+      ' float glow=exp(-d*2.6);',
+      ' vec3 base=mix(vec3(0.0,0.88,1.0),vec3(0.545,0.36,0.96),uv.y);',
+      ' vec3 col=base*(0.06+0.12*n);',
+      ' col+=vec3(0.0,0.88,1.0)*glow*0.9;',
+      ' col+=vec3(1.0,0.0,0.83)*glow*glow*0.6;',
+      ' col*=0.45+0.55*lines;',
+      ' col*=smoothstep(1.35,0.15,length(p));',
+      ' gl_FragColor=vec4(col,1.0);',
+      '}',
+    ].join('\n');
+
+    function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); return s; }
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+    } catch (err) { canvas.remove(); return; }
+
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+    let mouse = [0.5, 0.5], W, H, running = true, start = performance.now(), raf;
+    const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    function resize() { const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width * DPR); H = Math.max(1, r.height * DPR); canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); }
+    function frame(now) {
+      if (!running) return;
+      gl.uniform2f(uRes, W, H);
+      gl.uniform1f(uTime, (now - start) / 1000);
+      gl.uniform2f(uMouse, mouse[0], mouse[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => { mouse = [e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight]; }, { passive: true });
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { start = performance.now() - 1; raf = requestAnimationFrame(frame); } });
+    resize(); raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- Partage d'une découverte (démo, modération locale) ---------- */
+  function getShares() { try { return JSON.parse(localStorage.getItem('rh-shares') || '[]'); } catch (e) { return []; } }
+  function today() { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function statusPill(st) { const on = /publi/i.test(st); return `<span class="rh-pill ${on ? 'on' : 'off'}">${esc(st)}</span>`; }
+
+  function renderSharesInto(container, shares, opts) {
+    if (!container) return;
+    if (!shares.length) { container.innerHTML = opts && opts.empty ? `<p class="tech" style="color:var(--text-dim)">${opts.empty}</p>` : ''; return; }
+    container.innerHTML = shares.map((s) => `
+      <div class="rh-share-row">
+        <div>
+          <div class="s-name"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a></div>
+          <div class="s-meta">${esc(s.type)} · ${esc(s.date || '')}${s.desc ? ' · ' + esc(s.desc) : ''}</div>
+        </div>
+        ${statusPill(s.status || 'En vérification')}
+      </div>`).join('');
+  }
+  function refreshShares() {
+    const mine = getShares();
+    renderSharesInto(document.querySelector('[data-my-shares]'), mine, { empty: 'Aucune contribution pour le moment.' });
+    renderSharesInto(document.querySelector('[data-pending-shares]'), mine.filter((s) => /vérif/i.test(s.status)), { empty: 'Aucune proposition en attente. Sois le premier à partager un signal.' });
+  }
+  function initMyShares() { refreshShares(); }
+
+  function initSubmit(root) {
+    const overlay = root.querySelector('[data-submit]');
+    if (!overlay) return;
+    const form = overlay.querySelector('[data-submit-form]');
+    let lastFocus = null;
+    const authorInput = form && form.querySelector('[name="d-author"]');
+    if (authorInput) authorInput.value = localStorage.getItem('rh-operator') || '';
+
+    const open = () => { lastFocus = document.activeElement; overlay.classList.add('open'); sfx('open'); setTimeout(() => { const f = form && form.querySelector('input,select,textarea'); if (f) f.focus(); }, 40); };
+    const close = () => { overlay.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
+    root.querySelectorAll('[data-open-submit]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+    overlay.querySelectorAll('[data-submit-close]').forEach((b) => b.addEventListener('click', close));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+
+    if (form) form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = (fd.get('d-name') || '').toString().trim();
+      let url = (fd.get('d-url') || '').toString().trim();
+      const type = (fd.get('d-type') || 'Plateforme gratuite').toString();
+      const desc = (fd.get('d-desc') || '').toString().trim();
+      const author = (fd.get('d-author') || '').toString().trim() || 'Opérateur';
+      const err = form.querySelector('[data-submit-err]');
+      if (!name || !url) { if (err) err.textContent = 'Nom et lien officiel sont requis.'; sfx('deny'); return; }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      if (err) err.textContent = '';
+      localStorage.setItem('rh-operator', author);
+      const shares = getShares();
+      shares.unshift({ name, type, url, desc, author, status: 'En vérification', date: today() });
+      localStorage.setItem('rh-shares', JSON.stringify(shares));
+      refreshShares();
+      form.reset();
+      if (authorInput) authorInput.value = author;
+      close();
+      toast('Découverte soumise · ' + name, 'En attente de vérification par un modérateur');
+    });
+    window.RH_openSubmit = open;
+  }
+
+  /* ---------- Panier : retrait de ligne + recalcul ---------- */
+  function initCartRemove(root) {
+    const panel = root.querySelector('[data-cart-lines]');
+    if (!panel) return;
+    const fmt = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    function recompute() {
+      const lines = Array.from(panel.querySelectorAll('.rh-cart-line'));
+      const total = lines.reduce((s, l) => s + (parseFloat(l.getAttribute('data-price')) || 0), 0);
+      const sub = document.querySelector('[data-cart-subtotal]');
+      const tot = document.querySelector('[data-cart-total]');
+      if (sub) sub.textContent = fmt(total);
+      if (tot) tot.textContent = fmt(total);
+      const count = document.querySelector('[data-cart-count]');
+      if (count) count.textContent = lines.length;
+      if (!lines.length) {
+        const keep = panel.querySelector('[data-cart-continue]');
+        panel.innerHTML = '<p class="rh-cart-empty">// panier vide — aucun dossier sélectionné.</p>';
+        if (keep) panel.appendChild(keep);
+      }
+    }
+    panel.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const line = b.closest('.rh-cart-line');
+      const name = line && line.getAttribute('data-name');
+      if (line) { line.style.transition = 'opacity .2s, transform .2s'; line.style.opacity = '0'; line.style.transform = 'translateX(-10px)'; setTimeout(() => { line.remove(); recompute(); }, 200); }
+      sfx('deny');
+      toast('Retiré' + (name ? ' · ' + name : ''), 'Article retiré du panier');
+    }));
+  }
+
+  const API = { init, toast };
+  if (typeof window !== 'undefined') {
+    window.RHInteractions = API;
+    if (document.currentScript && document.currentScript.hasAttribute('data-autoinit')) {
+      if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', () => init());
+    }
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})();
+</script>
+<script>window.RHInteractions && window.RHInteractions.init();</script>
+</body></html>
