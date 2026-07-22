@@ -96,7 +96,7 @@ export function Loader() {
 }
 
 export function Marquee() {
-  const items = [MOTTO, 'LIVRAISON 5–30 MIN', 'SUPPORT HUMAIN 7J/7', 'GARANTIE REMPLACEMENT', `${products.length} DOSSIERS ACTIFS`, systemStatus.service];
+  const items = [MOTTO, 'LIVRAISON 30 MIN–24 H', 'SUPPORT HUMAIN 7J/7', 'GARANTIE REMPLACEMENT', `${products.length} DOSSIERS ACTIFS`, systemStatus.service];
   const line = [...items, ...items, ...items];
   return (
     <div className="rh-marquee" aria-hidden="true">

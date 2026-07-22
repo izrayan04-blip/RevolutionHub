@@ -125,7 +125,7 @@ canvas.rh-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity
 .rh-page { position: relative; z-index: 1; }
 
 /* ---------- Scroll-reveal (activé uniquement si JS présent) ---------- */
-body.rh-js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.62s var(--ease), transform 0.62s var(--ease); will-change: opacity, transform; }
+body.rh-js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); will-change: opacity, transform; }
 body.rh-js [data-reveal="clip"] { transform: translateY(30px); clip-path: inset(0 0 12% 0); }
 body.rh-js [data-reveal].in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 
@@ -137,16 +137,51 @@ body.rh-js [data-reveal].in { opacity: 1; transform: none; clip-path: inset(0 0 
   position: fixed; inset: 0; z-index: 500; pointer-events: none; display: grid; place-items: center;
   background: linear-gradient(180deg, #050a16, #04070e);
   clip-path: inset(0 0 100% 0); /* caché (replié vers le haut) */
-  transition: clip-path 420ms var(--ease);
+  transition: clip-path 780ms cubic-bezier(0.83, 0, 0.17, 1);
+  overflow: hidden;
+}
+/* bandes de glitch pendant la transition */
+.rh-transition::before {
+  content: ""; position: absolute; inset: -10%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(0, 224, 255, 0.05) 5px 6px),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 0, 212, 0.05) 23px 25px);
+  opacity: 0; mix-blend-mode: screen;
+}
+.rh-transition.cover::before { opacity: 1; animation: rh-glitch-bands 0.22s steps(2) infinite; }
+@keyframes rh-glitch-bands {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(-6px, 5px, 0); }
+  66% { transform: translate3d(5px, -4px, 0); }
+  100% { transform: translate3d(-3px, 2px, 0); }
+}
+/* tranches décalées (RGB split) */
+.rh-transition::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(90deg, rgba(0, 224, 255, 0.10), transparent 30%, transparent 70%, rgba(255, 0, 212, 0.10));
+}
+.rh-transition.cover::after { opacity: 1; animation: rh-glitch-slice 0.34s steps(3) infinite; }
+@keyframes rh-glitch-slice {
+  0% { clip-path: inset(0 0 82% 0); transform: translateX(0); }
+  25% { clip-path: inset(38% 0 44% 0); transform: translateX(-10px); }
+  50% { clip-path: inset(66% 0 18% 0); transform: translateX(9px); }
+  75% { clip-path: inset(14% 0 70% 0); transform: translateX(-6px); }
+  100% { clip-path: inset(88% 0 0 0); transform: translateX(4px); }
 }
 .rh-transition .rh-transition-in { clip-path: inset(0 0 0 0); }
 .rh-transition.cover { clip-path: inset(0 0 0 0); }         /* recouvre (sortie) */
 .rh-transition.reveal { clip-path: inset(100% 0 0 0); }     /* dévoile (arrivée) */
-.rh-transition-bar { width: min(340px, 70vw); height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.rh-transition-bar { position: relative; z-index: 2; width: min(340px, 70vw); height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
 .rh-transition-bar i { display: block; height: 100%; width: 30%; background: linear-gradient(90deg, var(--cyan), var(--violet)); box-shadow: 0 0 16px rgba(0,224,255,0.6); animation: rh-tbar 0.6s linear infinite; }
 @keyframes rh-tbar { 0% { transform: translateX(-120%); } 100% { transform: translateX(420%); } }
-.rh-transition-label { position: absolute; bottom: 22%; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--cool-gray); text-transform: uppercase; }
+.rh-transition-label { position: absolute; z-index: 2; bottom: 22%; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--cool-gray); text-transform: uppercase; }
 .rh-transition-label b { color: var(--cyan); }
+.rh-transition.cover .rh-transition-label { animation: rh-glitch-text 0.4s steps(2) infinite; }
+@keyframes rh-glitch-text {
+  0% { text-shadow: 2px 0 var(--cyan), -2px 0 var(--magenta); transform: translateX(0) skewX(0deg); }
+  50% { text-shadow: -3px 0 var(--cyan), 3px 0 var(--magenta); transform: translateX(3px) skewX(-4deg); }
+  100% { text-shadow: 1px 0 var(--magenta), -1px 0 var(--cyan); transform: translateX(-3px) skewX(3deg); }
+}
 
 /* ---------- Menu plein écran immersif ---------- */
 .rh-menu-btn { display: inline-grid; }

@@ -87,12 +87,12 @@ const terminal = (t) => `
   </div>`;
 
 const trust = [
-  [I.bolt, 'Livraison rapide', 'La plupart des accès livrés en 5 à 30 minutes après confirmation.'],
+  [I.bolt, 'Livraison rapide', 'La plupart des accès livrés en 30 min à 24 h après confirmation.'],
   [I.shield, 'Garantie remplacement', 'Un souci sur un accès ? Remplacement pendant toute la durée.'],
   [I.check, 'Conditions claires', 'Nature de l’accès, durée, compatibilité et restrictions affichées.'],
   [I.headset, 'Support humain 7j/7', 'Une équipe joignable, réponse en moins de deux heures en moyenne.'],
 ];
-const marqItems = [MOTTO, 'LIVRAISON 5–30 MIN', 'SUPPORT HUMAIN 7J/7', 'GARANTIE REMPLACEMENT', `${products.length} DOSSIERS ACTIFS`, systemStatus.service];
+const marqItems = [MOTTO, 'LIVRAISON 30 MIN–24 H', 'SUPPORT HUMAIN 7J/7', 'GARANTIE REMPLACEMENT', `${products.length} DOSSIERS ACTIFS`, systemStatus.service];
 const marq = [...marqItems, ...marqItems, ...marqItems, ...marqItems, ...marqItems, ...marqItems].map((t) => `<span><b>◆</b> ${esc(t)}</span>`).join('');
 
 /* ---------- pages (contenu de <main>) ---------- */
@@ -121,7 +121,7 @@ function renderHome() {
     <div class="rh-cats">${categories.map(catTile).join('')}</div>
   </div></section>
   <section class="rh-section" id="popular"><div class="rh-container">
-    <div class="rh-section-head"><div><span class="kicker">Les plus demandés</span><h2>Dossiers populaires</h2><p>Survole une tuile pour l’aperçu, ou ajoute directement au panier.</p></div><a class="rh-link" href="/shop">Voir tout ${I.arrow}</a></div>
+    <div class="rh-section-head"><div><span class="kicker">Les plus demandés</span><h2>Nos meilleures offres</h2><p>Survole une tuile pour l’aperçu, ou ajoute directement au panier.</p></div><a class="rh-link" href="/shop">Voir tout ${I.arrow}</a></div>
     <div class="rh-grid">${popularProducts.map(card).join('')}</div>
   </div></section>
   <section class="rh-section" id="offers"><div class="rh-container">

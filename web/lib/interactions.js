@@ -152,8 +152,11 @@
     const lines = el.querySelectorAll('.rh-loader-log div');
     const bar = el.querySelector('.rh-loader-bar i');
     const pctEl = el.querySelector('.pct');
-    const DUR = 2200;
-    lines.forEach((l, i) => setTimeout(() => { l.style.transition = 'opacity 180ms'; l.style.opacity = '1'; }, 220 + i * 260));
+    const DUR = 5200; // introduction longue et cinématique
+    lines.forEach((l, i) => setTimeout(() => { l.style.transition = 'opacity 220ms'; l.style.opacity = '1'; }, 400 + i * 620));
+    // Son dès l'introduction : le moindre clic/touche sur l'intro démarre musique + SFX
+    const kick = () => { try { ensureCtx(); if (musicOn) musicPlay(); } catch (e) {} };
+    el.addEventListener('pointerdown', kick);
 
     const start = performance.now();
     let raf;
@@ -511,6 +514,9 @@
     };
     window.addEventListener('pointerdown', wake, { once: true });
     window.addEventListener('keydown', wake, { once: true });
+    // Tentative immédiate dès l'introduction (si le navigateur l'autorise) ;
+    // sinon le premier geste ci-dessus prend le relais.
+    if (musicOn) { try { ensureCtx(); musicPlay(); } catch (e) {} }
 
     const btn = root.querySelector('[data-sound]');
     if (!btn) return;
@@ -605,7 +611,7 @@
       el.style.transition = '';
       requestAnimationFrame(() => {
         el.classList.add('reveal');
-        setTimeout(() => { el.classList.remove('cover', 'reveal'); }, 480);
+        setTimeout(() => { el.classList.remove('cover', 'reveal'); }, 900);
       });
     }
     if (RM()) return;
@@ -622,7 +628,8 @@
       sessionStorage.setItem('rh-nav', '1');
       el.classList.add('cover');
       sfx('open');
-      setTimeout(() => { window.location.href = a.href; }, 430);
+      setTimeout(() => sfx('deny'), 220); // grésillement de glitch
+      setTimeout(() => { window.location.href = a.href; }, 900);
     });
   }
 

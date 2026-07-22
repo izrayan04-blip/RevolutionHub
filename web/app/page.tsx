@@ -79,7 +79,7 @@ export default function HomePage() {
           <div className="rh-section-head">
             <div>
               <span className="kicker">Les plus demandés</span>
-              <h2>Dossiers populaires</h2>
+              <h2>Nos meilleures offres</h2>
               <p>Survole une tuile pour l’aperçu, ou ajoute directement au panier.</p>
             </div>
             <a className="rh-link" href="/shop">Voir tout <IconArrow width={16} height={16} /></a>
@@ -162,7 +162,7 @@ export default function HomePage() {
           </div>
           <div className="rh-trust">
             {[
-              { ico: <IconBolt />, h: 'Livraison rapide', p: 'La plupart des accès livrés en 5 à 30 minutes après confirmation.' },
+              { ico: <IconBolt />, h: 'Livraison rapide', p: 'La plupart des accès livrés en 30 min à 24 h après confirmation.' },
               { ico: <IconShield />, h: 'Garantie remplacement', p: 'Un souci sur un accès ? Remplacement pendant toute la durée.' },
               { ico: <IconCheck />, h: 'Conditions claires', p: 'Nature de l’accès, durée, compatibilité et restrictions affichées.' },
               { ico: <IconHeadset />, h: 'Support humain 7j/7', p: 'Une équipe joignable, réponse en moins de deux heures en moyenne.' },

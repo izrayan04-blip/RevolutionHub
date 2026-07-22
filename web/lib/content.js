@@ -6,14 +6,14 @@ export const steps = [
   { n: '02', code: 'PAY', icon: 'shield', title: 'Commande en sécurité',
     desc: 'Paiement chiffré et confirmation instantanée. Aucune donnée sensible stockée dans le navigateur.' },
   { n: '03', code: 'DLV', icon: 'bolt', title: 'Réception rapide',
-    desc: 'La plupart des accès sont livrés en 5 à 30 minutes, avec des instructions d’activation claires.' },
+    desc: 'La plupart des accès sont livrés en 30 min à 24 h, avec des instructions d’activation claires.' },
   { n: '04', code: 'SUP', icon: 'headset', title: 'Garantie & support',
     desc: 'Un souci sur un accès ? Remplacement pendant toute la durée et une équipe humaine 7j/7.' },
 ];
 
 export const faqs = [
   { q: 'Est-ce officiel ou affilié aux marques ?', a: 'Non. RevolutionHub est un field station indépendant et fictif. Aucune affiliation, aucun sceau officiel. Chaque offre précise la nature exacte de l’accès.' },
-  { q: 'En combien de temps je reçois mon accès ?', a: 'La plupart des dossiers sont livrés en 5 à 30 minutes après confirmation. Certains accès manuels peuvent prendre jusqu’à 60 minutes.' },
+  { q: 'En combien de temps je reçois mon accès ?', a: 'La plupart des dossiers sont livrés en 30 min à 24 h après confirmation. Certains accès manuels peuvent aller jusqu’à 24 h.' },
   { q: 'Que couvre la garantie ?', a: 'Si un accès cesse de fonctionner pendant sa durée, il est remplacé sans frais. Le support t’accompagne jusqu’à résolution.' },
   { q: 'Quels moyens de paiement sont acceptés ?', a: 'Les moyens disponibles s’affichent au checkout. Aucune information de carte n’est conservée par RevolutionHub.' },
   { q: 'Le Discovery Hub, c’est quoi ?', a: 'Un espace communautaire avec deux terminaux : plateformes réellement gratuites et alternatives crédibles, modérées et vérifiées avant publication.' },
@@ -58,9 +58,9 @@ export const legalDoc = (slug) => legalDocs.find((d) => d.slug === slug);
 
 // Démo : commandes du compte
 export const demoOrders = [
-  { id: 'RH-CMD-2041', product: 'Spotify · Premium', date: '19.07.2026', status: 'Actif', renew: '19.08.2026', price: 4.49 },
-  { id: 'RH-CMD-2033', product: 'Netflix · Profil privé', date: '12.07.2026', status: 'Actif', renew: '12.08.2026', price: 4.99 },
-  { id: 'RH-CMD-1998', product: 'PlayStation Plus', date: '02.07.2026', status: 'Expiré', renew: '—', price: 5.99 },
+  { id: 'RH-CMD-2041', product: 'Spotify · Premium', date: '19.07.2026', status: 'Actif', renew: '19.08.2026', price: 49 },
+  { id: 'RH-CMD-2033', product: 'Netflix · Profil privé', date: '12.07.2026', status: 'Actif', renew: '12.08.2026', price: 49 },
+  { id: 'RH-CMD-1998', product: 'PlayStation Plus', date: '02.07.2026', status: 'Expiré', renew: '—', price: 49 },
 ];
 
 // Démo : découvertes partagées par l'opérateur courant (profil)
