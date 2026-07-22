@@ -22,6 +22,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${exo.variable} ${inter.variable} ${jetbrains.variable}`}>
+      <head>
+        {/* Pose le voile de transition dès le premier rendu si on arrive d'une navigation animée */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('rh-nav'))document.documentElement.classList.add('rh-arriving')}catch(e){}",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

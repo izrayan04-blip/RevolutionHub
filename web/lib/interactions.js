@@ -603,16 +603,20 @@
   function initPageTransition(root) {
     const el = root.querySelector('[data-transition]');
     if (!el) return;
-    // Arrivée : si on vient d'une navigation animée, on dévoile
-    if (!RM() && sessionStorage.getItem('rh-nav')) {
+    // Arrivée : si on vient d'une navigation animée, on dévoile.
+    // Le voile est déjà posé au premier rendu via <html class="rh-arriving">.
+    const arriving = document.documentElement.classList.contains('rh-arriving');
+    if (!RM() && (arriving || sessionStorage.getItem('rh-nav'))) {
       sessionStorage.removeItem('rh-nav');
-      el.style.transition = 'none'; el.classList.add('cover');
-      void el.offsetWidth;
-      el.style.transition = '';
-      requestAnimationFrame(() => {
+      el.classList.add('cover');
+      if (!arriving) { el.style.transition = 'none'; void el.offsetWidth; el.style.transition = ''; }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.documentElement.classList.remove('rh-arriving');
         el.classList.add('reveal');
-        setTimeout(() => { el.classList.remove('cover', 'reveal'); }, 900);
-      });
+        setTimeout(() => { el.classList.remove('cover', 'reveal'); }, 1100);
+      }));
+    } else {
+      document.documentElement.classList.remove('rh-arriving');
     }
     if (RM()) return;
     const internal = (a) => {
@@ -628,8 +632,8 @@
       sessionStorage.setItem('rh-nav', '1');
       el.classList.add('cover');
       sfx('open');
-      setTimeout(() => sfx('deny'), 220); // grésillement de glitch
-      setTimeout(() => { window.location.href = a.href; }, 900);
+      setTimeout(() => sfx('deny'), 260); // grésillement de glitch
+      setTimeout(() => { window.location.href = a.href; }, 1050);
     });
   }
 
