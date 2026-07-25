@@ -71,19 +71,35 @@ export interface DiscoveryTerminal {
 
 export const IS_DEMO: boolean = data.IS_DEMO;
 export const MOTTO: string = data.MOTTO;
+export const PROMISE: string = data.PROMISE;
 export const categories: Category[] = data.categories;
 export const products: Product[] = data.products;
 export const popularProducts: Product[] = data.popularProducts;
 export const offerProducts: Product[] = data.offerProducts;
 export const productsByCategory: (id: CategoryId) => Product[] = data.productsByCategory;
 export const discoveries: DiscoveryTerminal[] = data.discoveries;
-export const systemStatus: {
-  service: string;
-  lastCheck: string;
-  deliveryEta: string;
-  online: number;
+
+export type DiscoveryFamilyId = 'free' | 'alternatives';
+
+export interface FlatDiscovery extends DiscoveryItem {
+  family: DiscoveryFamilyId;
+  familyLabel: string;
+  accent: Accent;
+}
+
+export const allDiscoveries: FlatDiscovery[] = data.allDiscoveries;
+export const discoveryFamily: (id: DiscoveryFamilyId) => DiscoveryTerminal | undefined = data.discoveryFamily;
+export const discoveriesOf: (id: DiscoveryFamilyId) => FlatDiscovery[] = data.discoveriesOf;
+export const contributors: string[] = data.contributors;
+export const discoveryTags: string[] = data.discoveryTags;
+export const recentlyVerified: FlatDiscovery[] = data.recentlyVerified;
+
+export const platform: {
   station: string;
-  uptime: string;
-} = data.systemStatus;
+  published: number;
+  families: number;
+  contributors: number;
+  shopDeliveryEta: string;
+} = data.platform;
 
 export const activeCategories = categories.filter((c) => !c.soon);

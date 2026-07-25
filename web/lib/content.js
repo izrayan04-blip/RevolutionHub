@@ -11,6 +11,26 @@ export const steps = [
     desc: 'Un souci sur un accès ? Remplacement pendant toute la durée et une équipe humaine 7j/7.' },
 ];
 
+/** Cycle de vie d'une contribution — process réel de la plateforme. */
+export const moderationWorkflow = [
+  { code: 'DRAFT', label: 'Brouillon', desc: 'La proposition est rédigée, pas encore envoyée.' },
+  { code: 'SENT', label: 'Soumise', desc: 'Envoyée à la modération, en file d’attente.' },
+  { code: 'REVIEW', label: 'En révision', desc: 'Un modérateur contrôle le lien officiel, les doublons et les limites annoncées.' },
+  { code: 'OK', label: 'Vérifiée', desc: 'Le contrôle est concluant, la date de vérification est enregistrée.' },
+  { code: 'LIVE', label: 'Publiée', desc: 'La fiche apparaît dans le hub, créditée à son contributeur.' },
+  { code: 'RECHECK', label: 'À revérifier', desc: 'Le service a changé : la fiche repasse en contrôle.' },
+  { code: 'ARCH', label: 'Archivée', desc: 'Le service n’est plus disponible ou ne respecte plus les règles.' },
+];
+
+/** Règles de contribution — engagements de la plateforme. */
+export const communityRules = [
+  'Un lien officiel, jamais un miroir ni un lien détourné.',
+  'Les limites réelles sont annoncées : compte requis, publicité, pays, appareils.',
+  'Aucun accès frauduleux, compte partagé, clé illégale ni contournement.',
+  'Pas de doublon : une fiche par service, tenue à jour.',
+  'Le contributeur est crédité ; la modération peut refuser en expliquant pourquoi.',
+];
+
 export const faqs = [
   { q: 'Est-ce officiel ou affilié aux marques ?', a: 'Non. RevolutionHub est un field station indépendant et fictif. Aucune affiliation, aucun sceau officiel. Chaque offre précise la nature exacte de l’accès.' },
   { q: 'En combien de temps je reçois mon accès ?', a: 'La plupart des dossiers sont livrés en 30 min à 24 h après confirmation. Certains accès manuels peuvent aller jusqu’à 24 h.' },

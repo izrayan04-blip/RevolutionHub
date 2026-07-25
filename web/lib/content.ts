@@ -10,7 +10,11 @@ export interface Order { id: string; product: string; date: string; status: stri
 export interface CartLine { slug: string; qty: number; }
 export interface Share { name: string; type: string; url: string; desc: string; status: string; date: string; }
 
+export interface WorkflowStep { code: string; label: string; desc: string; }
+
 export const steps: Step[] = data.steps;
+export const moderationWorkflow: WorkflowStep[] = data.moderationWorkflow;
+export const communityRules: string[] = data.communityRules;
 export const faqs: Faq[] = data.faqs;
 export const supportChannels: SupportChannel[] = data.supportChannels;
 export const legalDocs: LegalDoc[] = data.legalDocs;

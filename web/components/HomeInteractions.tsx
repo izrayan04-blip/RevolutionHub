@@ -1,29 +1,35 @@
 'use client';
 
 import { useEffect } from 'react';
-import type { Product } from '@/lib/catalog';
+import type { FlatDiscovery, Product } from '@/lib/catalog';
 
 declare global {
   interface Window {
-    RH_CATALOG?: { products: Product[] };
+    RH_CATALOG?: { products: Product[]; discoveries: FlatDiscovery[] };
     RHInteractions?: { init: (root?: Document | HTMLElement) => void };
   }
 }
 
 /**
  * Charge et initialise les micro-interactions côté client.
- * L'accueil reste entièrement rendu côté serveur : ce composant n'ajoute
- * que le comportement (pointeur, tilt, palette, quick view, panier, son).
+ * Les pages restent rendues côté serveur : ce composant n'ajoute que le
+ * comportement (recherche, palette, quick view, contribution, son…).
  */
-export default function HomeInteractions({ products }: { products: Product[] }) {
+export default function HomeInteractions({
+  products,
+  discoveries,
+}: {
+  products: Product[];
+  discoveries: FlatDiscovery[];
+}) {
   useEffect(() => {
-    window.RH_CATALOG = { products };
+    window.RH_CATALOG = { products, discoveries };
     let cancelled = false;
     import('@/lib/interactions.js').then(() => {
       if (!cancelled) window.RHInteractions?.init();
     });
     return () => { cancelled = true; };
-  }, [products]);
+  }, [products, discoveries]);
 
   return null;
 }

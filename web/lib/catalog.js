@@ -6,6 +6,9 @@ export const IS_DEMO = true;
 
 export const MOTTO = 'ACCÉDER · CONNECTER · RÉVOLUTIONNER';
 
+/** Promesse produit (plateforme communautaire de découverte). */
+export const PROMISE = 'Découvre mieux. Dépense moins. Partage ce qui vaut le détour.';
+
 /** @typedef {'streaming'|'sport'|'musique'|'social'|'gaming'|'creation'|'productivite'|'ia'} CategoryId */
 
 export const categories = [
@@ -263,11 +266,48 @@ export const discoveries = [
     ] },
 ];
 
-export const systemStatus = {
-  service: 'Tous les systèmes opérationnels',
-  lastCheck: 'il y a 3 min',
-  deliveryEta: '30 min–24 h',
-  online: 1287,
+/* ------------------------------------------------------------------
+   Découvertes — helpers dérivés des données réelles.
+   Aucun compteur inventé : tout est calculé sur `discoveries`.
+   ------------------------------------------------------------------ */
+
+/** Toutes les découvertes, à plat, avec leur famille. */
+export const allDiscoveries = discoveries.flatMap((f) =>
+  f.items.map((it) => ({ ...it, family: f.id, familyLabel: f.label, accent: f.accent })),
+);
+
+/** Une famille par identifiant ('free' | 'alternatives'). */
+export const discoveryFamily = (id) => discoveries.find((f) => f.id === id);
+
+/** Découvertes d'une famille, à plat. */
+export const discoveriesOf = (id) => allDiscoveries.filter((d) => d.family === id);
+
+/** Contributeurs distincts, tels qu'enregistrés dans les découvertes publiées. */
+export const contributors = [...new Set(allDiscoveries.map((d) => d.author))].sort();
+
+/** Besoins couverts, dérivés des tags réels des découvertes. */
+export const discoveryTags = [...new Set(allDiscoveries.map((d) => d.tag))].sort();
+
+/** Découvertes triées par date de vérification (jj.mm.aaaa), la plus récente d'abord. */
+const toTime = (d) => {
+  const [dd, mm, yyyy] = String(d.verifiedAt || '').split('.');
+  return new Date(`${yyyy}-${mm}-${dd}`).getTime() || 0;
+};
+export const recentlyVerified = [...allDiscoveries].sort((a, b) => toTime(b) - toTime(a));
+
+/* ------------------------------------------------------------------
+   Repères de plateforme.
+   Uniquement des valeurs factuelles ou calculées — pas de statut,
+   d'uptime, de compteur d'utilisateurs ni d'horodatage simulé.
+   ------------------------------------------------------------------ */
+export const platform = {
   station: 'FIELD STATION 01',
-  uptime: '99,98 %',
+  /** Nombre de découvertes publiées (calculé). */
+  published: allDiscoveries.length,
+  /** Nombre de familles du Discovery Hub (calculé). */
+  families: discoveries.length,
+  /** Nombre de contributeurs distincts (calculé). */
+  contributors: contributors.length,
+  /** Délai de livraison annoncé — information commerciale, réservée au shop. */
+  shopDeliveryEta: '30 min–24 h',
 };

@@ -1,7 +1,7 @@
-import { products, systemStatus, MOTTO, activeCategories } from '@/lib/catalog';
+import { products, platform, PROMISE, discoveries, discoveryTags, allDiscoveries } from '@/lib/catalog';
 import Logo from './Logo';
 import HomeInteractions from './HomeInteractions';
-import { IconSearch, IconCart, IconArrow, IconUser, IconMenu, IconClose, IconShield, CategoryIcon } from './icons';
+import { IconSearch, IconCart, IconUser, IconMenu, IconClose, IconShield, CategoryIcon } from './icons';
 
 export function Backdrop() {
   return (
@@ -27,12 +27,12 @@ export function PageTransition() {
 
 export function FullMenu() {
   const links = [
-    { href: '/shop', label: 'Shop' },
-    { href: '/discovery', label: 'Discovery Hub' },
+    { href: '/discovery', label: 'Découvrir' },
+    { href: '/alternatives', label: 'Alternatives' },
+    { href: '/free-platforms', label: 'Plateformes gratuites' },
+    { href: '/community', label: 'Communauté' },
     { href: '/how-it-works', label: 'Comment ça marche' },
-    { href: '/support', label: 'Support' },
-    { href: '/account', label: 'Mon compte' },
-    { href: '/cart', label: 'Panier' },
+    { href: '/shop', label: 'Shop' },
   ];
   return (
     <div className="rh-menu" data-menu role="dialog" aria-modal="true" aria-label="Menu principal">
@@ -50,53 +50,72 @@ export function FullMenu() {
         </nav>
         <div className="rh-menu-aside">
           <div>
-            <div className="tech" style={{ marginBottom: 12 }}>{'// secteurs actifs'}</div>
+            <div className="tech" style={{ marginBottom: 12 }}>{'// familles du hub'}</div>
             <div className="rh-menu-sectors">
-              {activeCategories.map((c) => (
-                <a key={c.id} className="rh-menu-sector" href={`/shop/${c.id}`} data-accent={c.accent}>
-                  <span className="d" /><CategoryIcon name={c.icon} width={16} height={16} /> {c.label}
+              {discoveries.map((f) => (
+                <a key={f.id} className="rh-menu-sector" href={f.id === 'free' ? '/free-platforms' : '/alternatives'} data-accent={f.accent}>
+                  <span className="d" /><CategoryIcon name={f.icon} width={16} height={16} /> {f.label}
+                </a>
+              ))}
+            </div>
+            <div className="tech" style={{ margin: '18px 0 12px' }}>{'// besoins couverts'}</div>
+            <div className="rh-menu-sectors">
+              {discoveryTags.map((t) => (
+                <a key={t} className="rh-menu-sector" href={`/discovery?tag=${encodeURIComponent(t)}`} data-accent="cyan">
+                  <span className="d" /> {t}
                 </a>
               ))}
             </div>
           </div>
           <div className="rh-menu-status">
-            <div className="row"><span>Statut système</span><b>{systemStatus.service}</b></div>
-            <div className="row"><span>Disponibilité</span><span>{systemStatus.uptime}</span></div>
-            <div className="row"><span>Livraison</span><span>{systemStatus.deliveryEta}</span></div>
-            <div className="row"><span>Dernière vérif.</span><span>{systemStatus.lastCheck}</span></div>
+            <div className="row"><span>Découvertes publiées</span><b>{platform.published}</b></div>
+            <div className="row"><span>Familles</span><span>{platform.families}</span></div>
+            <div className="row"><span>Contributeurs</span><span>{platform.contributors}</span></div>
+            <div className="row"><span>Publication</span><span>après vérification</span></div>
           </div>
         </div>
       </div>
-      <div className="rh-menu-foot"><span>{MOTTO}</span><span>{systemStatus.station}</span></div>
+      <div className="rh-menu-foot"><span>{PROMISE}</span><span>{platform.station}</span></div>
     </div>
   );
 }
 
+/**
+ * Séquence d'entrée — volontairement NON bloquante :
+ * panneau ancré, sans capture du pointeur, le contenu reste lisible et
+ * scrollable derrière. Court, skippable, une fois par session,
+ * supprimé si `prefers-reduced-motion`.
+ */
 export function Loader() {
   return (
     <div className="rh-loader" aria-hidden="true">
-      <div className="rh-scanlines" />
-      <div className="rh-loader-flare" />
       <div className="rh-loader-card">
-        <div className="rh-loader-logo"><Logo size={76} /></div>
-        <div className="rh-loader-title">REVOLUTIONHUB · <b>{systemStatus.station}</b></div>
+        <div className="rh-loader-head">
+          <span className="rh-loader-logo"><Logo size={26} /></span>
+          <span className="rh-loader-title">{platform.station}</span>
+          <span className="rh-dot" />
+        </div>
         <div className="rh-loader-log">
-          <div>&gt; établissement du canal sécurisé…</div>
-          <div>&gt; contrôle d’autorisation <span className="ok">........ OK</span></div>
-          <div>&gt; synchronisation du catalogue <span className="ok">[ OK ]</span></div>
-          <div>&gt; onde porteuse <span className="lock">:: VERROUILLÉE</span></div>
-          <div>&gt; bienvenue, <span className="ok">OPÉRATEUR</span></div>
+          <div>&gt; connexion au réseau communautaire…</div>
+          <div>&gt; index des découvertes <span className="ok">[ OK ]</span></div>
+          <div>&gt; sources officielles <span className="lock">:: VÉRIFIÉES</span></div>
         </div>
         <div className="rh-loader-bar"><i /></div>
-        <div className="rh-loader-meta"><span>DÉCRYPTAGE DU FLUX</span><span className="pct">000%</span></div>
-        <div className="rh-loader-skip"><button type="button">Entrer ▸</button></div>
+        <div className="rh-loader-skip"><button type="button">Masquer</button></div>
       </div>
     </div>
   );
 }
 
 export function Marquee() {
-  const items = [MOTTO, 'LIVRAISON 30 MIN–24 H', 'SUPPORT HUMAIN 7J/7', 'GARANTIE REMPLACEMENT', `${products.length} DOSSIERS ACTIFS`, systemStatus.service];
+  const items = [
+    PROMISE,
+    `${platform.published} DÉCOUVERTES PUBLIÉES`,
+    `${platform.families} FAMILLES : GRATUIT · ALTERNATIVES`,
+    `${platform.contributors} CONTRIBUTEURS`,
+    'SOURCE OFFICIELLE POUR CHAQUE FICHE',
+    'MODÉRATION AVANT PUBLICATION',
+  ];
   const line = [...items, ...items, ...items];
   return (
     <div className="rh-marquee" aria-hidden="true">
@@ -118,16 +137,21 @@ export function Header() {
           <span className="rh-name">Revolution<b>Hub</b></span>
         </a>
         <nav className="rh-nav" aria-label="Navigation principale">
-          <a href="/shop">Shop</a>
-          <a href="/discovery">Discovery Hub</a>
-          <a href="/how-it-works">Comment ça marche</a>
-          <a href="/support">Support</a>
+          <a href="/discovery">Découvrir</a>
+          <a href="/alternatives">Alternatives</a>
+          <a href="/free-platforms">Plateformes gratuites</a>
+          <a href="/community">Communauté</a>
+          <a className="rh-nav-secondary" href="/shop">Shop</a>
         </nav>
         <div className="rh-header-tools">
-          <button className="rh-cmdk" data-open-palette type="button" aria-label="Ouvrir la palette de commandes">
+          <button className="rh-cmdk" data-open-palette type="button" aria-label="Ouvrir la recherche">
             <IconSearch width={15} height={15} />
             <span className="rh-cmdk-label">RECHERCHER</span>
             <kbd>⌘K</kbd>
+          </button>
+          <button className="rh-btn rh-btn-share" data-open-submit type="button">
+            <span className="rh-share-label">Partager un bon plan</span>
+            <span className="rh-share-short" aria-hidden="true">Partager</span>
           </button>
           <button className="rh-icon-btn rh-sound-btn" data-sound type="button" aria-pressed="false" aria-label="Activer la musique d’ambiance" title="Musique d’ambiance">
             <span className="rh-eq" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -154,40 +178,54 @@ export function Footer() {
               <Logo className="rh-logo" />
               <span className="rh-name">Revolution<b>Hub</b></span>
             </a>
-            <p style={{ color: 'var(--text-dim)', fontSize: 14, maxWidth: '34ch' }}>{MOTTO}. Le field station de tes accès digitaux.</p>
-            <p className="rh-demo-note" style={{ marginTop: 16 }}>Démonstration — données et prix illustratifs.</p>
-          </div>
-          <div>
-            <h5>Shop</h5>
-            <ul>
-              <li><a href="/shop/streaming">Streaming</a></li>
-              <li><a href="/shop/sport">Sport</a></li>
-              <li><a href="/shop/musique">Musique</a></li>
-              <li><a href="/shop/gaming">Gaming</a></li>
-            </ul>
+            <p style={{ color: 'var(--text-dim)', fontSize: 14, maxWidth: '34ch' }}>{PROMISE}</p>
+            <p className="rh-demo-note" style={{ marginTop: 16 }}>Démonstration — contenu et catalogue illustratifs.</p>
           </div>
           <div>
             <h5>Découvrir</h5>
             <ul>
               <li><a href="/discovery">Discovery Hub</a></li>
-              <li><a href="/discovery">Plateformes gratuites</a></li>
-              <li><a href="/discovery">Alternatives</a></li>
+              <li><a href="/alternatives">Alternatives</a></li>
+              <li><a href="/free-platforms">Plateformes gratuites</a></li>
             </ul>
           </div>
           <div>
-            <h5>Aide</h5>
+            <h5>Communauté</h5>
             <ul>
+              <li><a href="/community">Le réseau</a></li>
+              <li><a href="/community#protocole">Protocole de vérification</a></li>
+              <li><a href="/account">Mes contributions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Contribuer</h5>
+            <ul>
+              <li><a href="/community#contribuer">Partager un bon plan</a></li>
               <li><a href="/how-it-works">Comment ça marche</a></li>
+              <li><a href="/support">Signaler un contenu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Shop</h5>
+            <ul>
+              <li><a href="/shop">Catalogue</a></li>
+              <li><a href="/cart">Panier</a></li>
+              <li><a href="/support">Support commande</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Aide &amp; légal</h5>
+            <ul>
               <li><a href="/support">Support</a></li>
-              <li><a href="/account">Mon compte</a></li>
               <li><a href="/legal/terms">Conditions</a></li>
               <li><a href="/legal/privacy">Confidentialité</a></li>
+              <li><a href="/legal/refund">Remboursement</a></li>
             </ul>
           </div>
         </div>
         <div className="rh-footer-bottom">
           <span>© {new Date().getFullYear()} RevolutionHub — field station fictif, sans affiliation réelle.</span>
-          <span>tty/0 :: {systemStatus.station} · uptime {systemStatus.uptime} · {systemStatus.lastCheck}</span>
+          <span>tty/0 :: {platform.station} · {platform.published} découvertes · publication après vérification</span>
         </div>
       </div>
     </footer>
@@ -273,7 +311,7 @@ export default function SiteChrome({ children, loader = true }: { children: Reac
       <FullMenu />
       <Overlays />
       <div id="rh-yt" className="rh-yt" aria-hidden="true" />
-      <HomeInteractions products={products} />
+      <HomeInteractions products={products} discoveries={allDiscoveries} />
     </>
   );
 }

@@ -64,7 +64,18 @@
         el.setAttribute('data-reveal', ''); targets.push(el);
       });
     });
-    if (RM() || !('IntersectionObserver' in window)) { targets.forEach((t) => t.classList.add('in')); return; }
+    const revealAll = () => targets.forEach((t) => { t.style.transition = 'none'; t.classList.add('in'); });
+    // Pas d'animation utile : on affiche directement (reduced-motion, pas d'IO, onglet en arrière-plan).
+    if (RM() || !('IntersectionObserver' in window) || document.visibilityState === 'hidden') { revealAll(); return; }
+    // Filet de sécurité : ce qui est déjà à l'écran ne doit jamais rester masqué,
+    // même si l'observateur ne se déclenche pas (onglet inactif, transition gelée…).
+    setTimeout(() => {
+      targets.forEach((t) => {
+        if (t.classList.contains('in')) return;
+        const r = t.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) { t.style.transition = 'none'; t.classList.add('in'); }
+      });
+    }, 1600);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -89,18 +100,30 @@
       // On ne décrypte que du texte simple : préserve les titres à balises (dégradé, etc.)
       if (el.children.length > 0) return;
       const final = el.textContent;
+      /* requestAnimationFrame (et non setInterval) : l'effet est suspendu proprement
+         quand l'onglet passe en arrière-plan, et le texte final est toujours restauré. */
       const run = () => {
-        let frame = 0; const total = Math.min(final.length, 40);
-        const id = setInterval(() => {
-          let out = '';
-          for (let i = 0; i < final.length; i++) {
-            if (final[i] === ' ' || i < frame) out += final[i];
-            else out += `<span class="rh-decrypt-c">${GLYPHS[(Math.random() * GLYPHS.length) | 0]}</span>`;
+        if (document.visibilityState === 'hidden') { el.textContent = final; return; }
+        const step = Math.max(1, Math.round(final.length / 26));
+        const started = performance.now();
+        let frame = 0, last = 0;
+        const tick = (now) => {
+          // sécurité : au-delà de 1,2 s on affiche le texte, quoi qu'il arrive
+          if (now - started > 1200) { el.textContent = final; return; }
+          if (now - last >= 28) {
+            last = now;
+            let out = '';
+            for (let i = 0; i < final.length; i++) {
+              if (final[i] === ' ' || i < frame) out += final[i];
+              else out += `<span class="rh-decrypt-c">${GLYPHS[(Math.random() * GLYPHS.length) | 0]}</span>`;
+            }
+            el.innerHTML = out;
+            frame += step;
           }
-          el.innerHTML = out;
-          frame += Math.max(1, Math.round(final.length / 26));
-          if (frame > final.length) { clearInterval(id); el.textContent = final; }
-        }, 28);
+          if (frame > final.length) { el.textContent = final; return; }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
       };
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { run(); io.unobserve(e.target); } }), { threshold: 0.4 });
@@ -143,7 +166,9 @@
     });
   }
 
-  /* ---------- Loader cinématique OPERATOR ---------- */
+  /* ---------- Séquence d'entrée (non bloquante) ----------
+     Panneau ancré : le contenu est lisible et interactif immédiatement.
+     Courte, masquable, une seule fois par session, retirée en reduced-motion. */
   function initLoader(root) {
     const el = root.querySelector('.rh-loader');
     if (!el) return;
@@ -151,38 +176,27 @@
 
     const lines = el.querySelectorAll('.rh-loader-log div');
     const bar = el.querySelector('.rh-loader-bar i');
-    const pctEl = el.querySelector('.pct');
-    const DUR = 5200; // introduction longue et cinématique
-    lines.forEach((l, i) => setTimeout(() => { l.style.transition = 'opacity 220ms'; l.style.opacity = '1'; }, 400 + i * 620));
-    // Son dès l'introduction : le moindre clic/touche sur l'intro démarre musique + SFX
-    const kick = () => { try { ensureCtx(); if (musicOn) musicPlay(); } catch (e) {} };
-    el.addEventListener('pointerdown', kick);
+    const DUR = 1800;
+    lines.forEach((l, i) => setTimeout(() => { l.style.transition = 'opacity 200ms'; l.style.opacity = '1'; }, 120 + i * 280));
 
     const start = performance.now();
     let raf;
     function tick(now) {
       const t = Math.min((now - start) / DUR, 1);
-      const eased = t < 1 ? 1 - Math.pow(1 - t, 2) : 1;
-      const pct = Math.round(eased * 100);
-      if (bar) bar.style.width = pct + '%';
-      if (pctEl) pctEl.textContent = String(pct).padStart(3, '0') + '%';
-      if (t < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 260);
+      if (bar) bar.style.width = Math.round((1 - Math.pow(1 - t, 2)) * 100) + '%';
+      if (t < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 400);
     }
     function finish() {
       if (el.classList.contains('done')) return;
-      el.classList.add('reveal');
-      setTimeout(() => {
-        el.classList.add('done');
-        sessionStorage.setItem('rh-booted', '1');
-        setTimeout(() => el.remove(), 520);
-      }, 120);
+      el.classList.add('done');
+      sessionStorage.setItem('rh-booted', '1');
+      setTimeout(() => el.remove(), 420);
     }
-    function skip() { cancelAnimationFrame(raf); if (bar) bar.style.width = '100%'; if (pctEl) pctEl.textContent = '100%'; finish(); }
     raf = requestAnimationFrame(tick);
     const btn = el.querySelector('.rh-loader-skip button');
-    if (btn) btn.addEventListener('click', skip);
+    if (btn) btn.addEventListener('click', () => { cancelAnimationFrame(raf); finish(); });
     document.addEventListener('keydown', function esc(e) {
-      if (e.key === 'Escape') { skip(); document.removeEventListener('keydown', esc); }
+      if (e.key === 'Escape') { cancelAnimationFrame(raf); finish(); document.removeEventListener('keydown', esc); }
     });
   }
 
@@ -283,6 +297,7 @@
 
   /* ---------- Recherche ---------- */
   function getCatalog() { return (window.RH_CATALOG && window.RH_CATALOG.products) || []; }
+  function getDiscoveries() { return (window.RH_CATALOG && window.RH_CATALOG.discoveries) || []; }
   function initSearch(root) {
     const wrap = root.querySelector('[data-search]');
     if (!wrap) return;
@@ -290,23 +305,51 @@
     const input = wrap.querySelector('input');
     const list = wrap.querySelector('.rh-suggests');
     let active = -1, results = [];
+    /* La recherche couvre les découvertes (gratuit / alternative) ET les produits du shop,
+       chaque résultat affichant clairement son type. Découvertes en premier. */
     function render(q) {
-      const products = getCatalog();
-      results = !q ? products.slice(0, 6)
-        : products.filter((p) => (p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.tagline).toLowerCase().includes(q.toLowerCase())).slice(0, 7);
-      list.innerHTML = results.map((p, i) =>
-        `<a class="rh-suggest${i === active ? ' active' : ''}" href="/product/${p.slug}" data-i="${i}">
-           <img src="${p.image}" alt="" width="34" height="34">
-           <span>${p.name}${p.variant ? ' · ' + p.variant : ''}</span>
-           <span class="tag">${p.category}</span></a>`).join('') ||
-        `<div class="rh-suggest" style="color:var(--text-dim)">Aucun signal. Ouvrez le shop pour tout voir.</div>`;
+      const ql = (q || '').toLowerCase();
+      const disc = getDiscoveries()
+        .filter((d) => !q || (d.name + ' ' + d.desc + ' ' + d.tag + ' ' + (d.replaces || '')).toLowerCase().includes(ql))
+        .slice(0, 5)
+        .map((d) => ({
+          kind: 'discovery',
+          label: d.name + (d.replaces ? ' · remplace ' + d.replaces : ''),
+          type: d.family === 'free' ? 'Gratuit' : 'Alternative',
+          href: d.url, external: true, accent: d.accent, name: d.name,
+        }));
+      const prod = getCatalog()
+        .filter((p) => !q || (p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.tagline).toLowerCase().includes(ql))
+        .slice(0, q ? 4 : 3)
+        .map((p) => ({
+          kind: 'product',
+          label: p.name + (p.variant ? ' · ' + p.variant : ''),
+          type: 'Produit', href: '/product/' + p.slug, image: p.image, name: p.name,
+        }));
+      results = [...disc, ...prod];
+      list.innerHTML = results.map((r, i) => {
+        const thumb = r.image
+          ? `<img src="${r.image}" alt="" width="34" height="34">`
+          : `<span class="rh-suggest-dot" data-accent="${r.accent || 'cyan'}" aria-hidden="true"></span>`;
+        const attrs = r.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="rh-suggest${i === active ? ' active' : ''}" href="${r.href}"${attrs} data-i="${i}">
+           ${thumb}<span>${r.label}</span><span class="tag">${r.type}</span></a>`;
+      }).join('') ||
+        `<div class="rh-suggest" style="color:var(--text-dim)">Aucun résultat. Propose ce bon plan à la communauté.</div>`;
     }
     input.addEventListener('input', () => { if (!RM()) { shell.classList.remove('scanning'); void shell.offsetWidth; shell.classList.add('scanning'); } active = -1; render(input.value.trim()); wrap.classList.add('open'); });
     input.addEventListener('focus', () => { render(input.value.trim()); wrap.classList.add('open'); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, results.length - 1); render(input.value.trim()); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(input.value.trim()); }
-      else if (e.key === 'Enter') { const t = results[active] || results[0]; if (t) { toast('Ouverture · ' + t.name, 'Démo — fiche produit'); wrap.classList.remove('open'); } }
+      else if (e.key === 'Enter') {
+        const t = results[active] || results[0];
+        if (t) {
+          wrap.classList.remove('open');
+          if (t.external) window.open(t.href, '_blank', 'noopener,noreferrer');
+          else { try { if (!RM()) sessionStorage.setItem('rh-nav', '1'); } catch (err) {} window.location.href = t.href; }
+        }
+      }
       else if (e.key === 'Escape') { wrap.classList.remove('open'); input.blur(); }
     });
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
@@ -320,17 +363,31 @@
     const input = overlay.querySelector('input');
     const listEl = overlay.querySelector('.rh-palette-list');
     let active = 0, items = [];
+    // Priorité : découverte, alternatives, gratuit, contribution, favoris. Shop en dernier.
     const commands = [
-      { group: 'Terminal', label: 'Ouvrir le shop', tag: 'nav', run: () => go('#popular') },
-      { group: 'Terminal', label: 'Discovery Hub', tag: 'nav', run: () => go('#discovery') },
-      { group: 'Terminal', label: 'Offres du moment', tag: 'nav', run: () => go('#offers') },
-      { group: 'Terminal', label: 'Comment ça marche', tag: 'nav', run: () => go('#how') },
+      { group: 'Découvrir', label: 'Toutes les découvertes', tag: 'hub', run: () => nav('/discovery') },
+      { group: 'Découvrir', label: 'Alternatives à un service', tag: 'vue', run: () => nav('/alternatives') },
+      { group: 'Découvrir', label: 'Plateformes gratuites', tag: 'vue', run: () => nav('/free-platforms') },
+      { group: 'Contribuer', label: 'Partager un bon plan', tag: 'action', run: () => { if (window.RH_openSubmit) window.RH_openSubmit(); else nav('/community#contribuer'); } },
+      { group: 'Contribuer', label: 'Mes contributions', tag: 'compte', run: () => nav('/account') },
+      { group: 'Contribuer', label: 'Communauté & protocole', tag: 'nav', run: () => nav('/community') },
+      { group: 'Shop', label: 'Ouvrir le shop', tag: 'secondaire', run: () => nav('/shop') },
     ];
     function build(q) {
-      const prod = getCatalog().filter((p) => !q || (p.name + p.brand + p.category).toLowerCase().includes(q.toLowerCase())).slice(0, 6)
-        .map((p) => ({ group: 'Dossiers', label: p.name + (p.variant ? ' · ' + p.variant : ''), tag: p.dossier || p.category, run: () => { openQuickView(p.slug); } }));
-      const cmds = commands.filter((c) => !q || c.label.toLowerCase().includes(q.toLowerCase()));
-      items = [...cmds, ...prod];
+      const ql = (q || '').toLowerCase();
+      const disc = getDiscoveries()
+        .filter((d) => !q || (d.name + ' ' + d.desc + ' ' + d.tag + ' ' + (d.replaces || '')).toLowerCase().includes(ql))
+        .slice(0, 6)
+        .map((d) => ({
+          group: 'Découvertes',
+          label: d.name + (d.replaces ? ' · remplace ' + d.replaces : ''),
+          tag: d.family === 'free' ? 'Gratuit' : 'Alternative',
+          run: () => { if (d.url) window.open(d.url, '_blank', 'noopener,noreferrer'); },
+        }));
+      const prod = getCatalog().filter((p) => !q || (p.name + p.brand + p.category).toLowerCase().includes(ql)).slice(0, 4)
+        .map((p) => ({ group: 'Produits du shop', label: p.name + (p.variant ? ' · ' + p.variant : ''), tag: 'Produit', run: () => { openQuickView(p.slug); } }));
+      const cmds = commands.filter((c) => !q || c.label.toLowerCase().includes(ql));
+      items = [...cmds, ...disc, ...prod];
       let html = '', last = '';
       items.forEach((it, i) => { if (it.group !== last) { html += `<div class="rh-palette-group">${it.group}</div>`; last = it.group; } html += `<div class="rh-palette-item${i === active ? ' active' : ''}" data-i="${i}"><span>${it.label}</span><span class="tag">${it.tag}</span></div>`; });
       listEl.innerHTML = html || `<div class="rh-palette-group">Aucun résultat</div>`;
@@ -339,7 +396,12 @@
     function open() { overlay.classList.add('open'); active = 0; input.value = ''; build(''); sfx('open'); setTimeout(() => input.focus(), 30); }
     function close() { overlay.classList.remove('open'); }
     function runItem(i) { const it = items[i]; if (it) { close(); it.run(); } }
-    function go(sel) { close(); const t = document.querySelector(sel); if (t) t.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth' }); }
+    function nav(href) {
+      close();
+      // même comportement que la navigation interne (transition douce)
+      try { if (!RM()) sessionStorage.setItem('rh-nav', '1'); } catch (e) {}
+      window.location.href = href;
+    }
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('open') ? close() : open(); }
       else if (overlay.classList.contains('open')) {

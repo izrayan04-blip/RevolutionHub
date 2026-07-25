@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import SiteChrome from '@/components/Chrome';
 import { supportChannels, faqs } from '@/lib/content';
-import { systemStatus } from '@/lib/catalog';
+import { platform } from '@/lib/catalog';
 import { IconHeadset, IconMail, IconArrow, CategoryIcon } from '@/components/icons';
 
 export const metadata: Metadata = { title: 'Support — RevolutionHub' };
@@ -18,9 +18,19 @@ export default function SupportPage() {
           <div className="rh-breadcrumb"><a href="/">RH</a> <span>/</span> <span className="tech-accent">SUPPORT</span></div>
           <span className="kicker" style={{ marginTop: 16, display: 'inline-flex' }}>Centre de contrôle</span>
           <h1>On est là, 7j/7</h1>
-          <p>Une question, un accès à remplacer, un doute avant d’acheter ? Choisis ton canal — réponse humaine en moins de deux heures en moyenne.</p>
+          <p>
+            Signaler un contenu, comprendre la modération, suivre une contribution ou régler un souci de commande :
+            choisis ton canal.
+          </p>
+          <div className="rh-filters" role="navigation" aria-label="Type de demande" style={{ marginTop: 20 }}>
+            <span className="rh-filter-label">Besoin ::</span>
+            <a className="rh-filter" href="/community#protocole">Signaler / modération</a>
+            <a className="rh-filter" href="/community#contribuer">Ma contribution</a>
+            <a className="rh-filter" href="/account">Mon compte</a>
+            <a className="rh-filter" href="/shop">Ma commande</a>
+          </div>
           <div className="rh-status" style={{ marginTop: 18 }}>
-            <span className="rh-dot" /> {systemStatus.service} · uptime {systemStatus.uptime} · vérifié {systemStatus.lastCheck}
+            <span className="rh-dot" /> {platform.station} · publication après vérification · livraison shop {platform.shopDeliveryEta}
           </div>
         </div>
       </section>
